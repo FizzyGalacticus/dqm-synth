@@ -1,0 +1,24 @@
+{
+  "monsterArraySchema": {
+    "monsters": [
+      {"id": "1001", "name": "Slime", "url": "https://example.com/slime", "imageUrl": "https://img.example.com/slime.png", "monsterId": "1", "rank": "G", "field": "(Terrestria) Plains", "season": "Any Season", "weather": "Clear, 砂嵐", "isScout": "◯", "eggType": "White", "hiraMonsterName": "すらいむ",
+       "synthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}},
+       "specialSynthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}},
+       "quadrupleSynthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}, "parentMonster3": {"name": ""}, "parentMonster4": {"name": ""}}},
+      {"id": "1002", "name": "Shell Slime", "url": "", "imageUrl": "", "monsterId": "2", "rank": "G", "field": "", "season": "", "weather": "", "isScout": "", "eggType": "", "hiraMonsterName": "",
+       "synthesis": {"parentMonster1": {"name": "Slime Family"}, "parentMonster2": {"name": "Beast Family"}},
+       "specialSynthesis": {"parentMonster1": {"name": " Slime "}, "parentMonster2": {"name": "Mystery Beast"}},
+       "quadrupleSynthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}, "parentMonster3": {"name": ""}, "parentMonster4": {"name": ""}}},
+      {"id": "1003", "name": "King Slime", "url": "", "imageUrl": "", "monsterId": "3", "rank": "A", "field": "", "season": "", "weather": "", "isScout": "", "eggType": "", "hiraMonsterName": "",
+       "synthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}},
+       "specialSynthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}},
+       "quadrupleSynthesis": {"parentMonster1": {"name": "Slime"}, "parentMonster2": {"name": "Slime"}, "parentMonster3": {"name": "Shell Slime"}, "parentMonster4": {"name": "Odd Family"}}}
+    ]
+  },
+  "monsterTypeArraySchema": {
+    "monsterTypes": [
+      {"id": "9001", "name": "Slime Family", "url": "https://example.com/slime-family", "imageUrl": "https://img.example.com/slime-family.png"},
+      {"id": "9002", "name": "Beast Family", "url": "", "imageUrl": ""}
+    ]
+  }
+}

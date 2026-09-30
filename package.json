@@ -1,0 +1,9 @@
+{
+  "name": "dqm-synth-ui",
+  "private": true,
+  "type": "module",
+  "description": "Unit tests for the embedded DQM: Synth UI. No dependencies; uses node:test.",
+  "scripts": {
+    "test": "node --test "internal/web/jstest/*.test.js""
+  }
+}

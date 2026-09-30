@@ -1,0 +1,14 @@
+{
+  "monsterArraySchema": {
+    "monsters": [
+      {"id": "1001", "name": "Slime", "monsterId": "1", "rank": "G", "isScout": "◯",
+       "synthesis": {"parentMonster1": {"id": ""}, "parentMonster2": {"id": ""}},
+       "specialSynthesis": {"parentMonster1": {"id": ""}, "parentMonster2": {"id": ""}},
+       "quadrupleSynthesis": {"parentMonster1": {"id": ""}, "parentMonster2": {"id": ""}, "parentMonster3": {"id": ""}, "parentMonster4": {"id": ""}}},
+      {"id": "1002", "name": "Shell Slime", "monsterId": "2", "rank": "G", "isScout": "",
+       "synthesis": {"parentMonster1": {"id": ""}, "parentMonster2": {"id": ""}},
+       "specialSynthesis": {"parentMonster1": {"id": "1"}, "parentMonster2": {"id": "77"}},
+       "quadrupleSynthesis": {"parentMonster1": {"id": ""}, "parentMonster2": {"id": ""}, "parentMonster3": {"id": ""}, "parentMonster4": {"id": ""}}}
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "monsterArraySchema": {
+    "monsters": [
+      {"name": "Slime", "hiraName": "すらいむ", "icon": "https://img.example.com/slime-icon.png", "monsterId": "1", "type": "Slime Family", "rank": "G",
+       "synthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}, "conditions": ""},
+       "specialSynthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}},
+       "quadrupleSynthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}, "parentMonster3": {"name": ""}, "parentMonster4": {"name": ""}}},
+      {"name": "Shell Slime", "monsterId": "2", "type": "Slime Family", "rank": "G",
+       "synthesis": {"parentMonster1": {"name": "Slime Family"}, "parentMonster2": {"name": ""}, "conditions": "Beast Family"},
+       "specialSynthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}},
+       "quadrupleSynthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}, "parentMonster3": {"name": ""}, "parentMonster4": {"name": ""}}},
+      {"name": "Renamed King", "monsterId": "3", "type": "??? Family", "rank": "A",
+       "synthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}, "conditions": ""},
+       "specialSynthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}},
+       "quadrupleSynthesis": {"parentMonster1": {"name": ""}, "parentMonster2": {"name": ""}, "parentMonster3": {"name": ""}, "parentMonster4": {"name": ""}}}
+    ]
+  }
+}
