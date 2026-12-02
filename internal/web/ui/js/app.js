@@ -1,23 +1,39 @@
-// Page wiring: search, browsing, the synthesis graph and the detail panel.
+// Page wiring: the game picker, search, browsing, the synthesis graph and
+// the detail panel.
+//
+// Everything shown belongs to one game at a time (state.game). Switching
+// games resets the page and loads that game's data and saved tracking.
+// Async work captures the game it started for and drops its result if the
+// game changed meanwhile.
 
 import { createApi } from './api.js';
 import { clear, el } from './dom.js';
 import {
-  RANKS, habitatRows, imageSrc, ingredientName, obtainMethods, recipeName, statusText,
+  RANKS, familyName, habitatRows, imageSrc, ingredientName, monsterNumber, obtainMethods, recipeName,
+  statusText, topRank, unconfirmed,
 } from './format.js';
 import { createGraph } from './graph.js';
 import {
   buildPlan, createBook, evaluate, prune, restore, serialize, track, untrack, updateTracked,
 } from './lineage.js';
-import { familyHash, monsterHash, parseHash } from './router.js';
+import {
+  familyHash, homeHash, monsterHash, parseHash,
+} from './router.js';
+import {
+  GAME_KEY, chooseGame, migrateLegacy, trackingKey,
+} from './storage.js';
 import { createTapGuard } from './taps.js';
 import { renderTracker } from './tracker.js';
 import { ROOT_ID, canCollapse, collapse, graft, nodeAt, toElements } from './tree.js';
 
-const api = createApi();
 const $ = (id) => document.getElementById(id);
 
+// games lists what /api/games offers; api talks to the current game.
+let games = [];
+let api = createApi();
+
 const state = {
+  game: null,
   tree: null,
   rootNumber: null,
   depth: 2,
@@ -30,6 +46,42 @@ const state = {
 
 let graph;
 const tapGuard = createTapGuard();
+
+function currentGame() {
+  return games.find((g) => g.id === state.game);
+}
+
+function ranks() {
+  return currentGame()?.ranks ?? RANKS;
+}
+
+// stale reports whether work started for game is no longer wanted.
+function stale(game) {
+  return game !== state.game;
+}
+
+const hrefs = {
+  monster: (number) => monsterHash(state.game, number),
+  family: (name, rank) => familyHash(state.game, name, rank),
+};
+
+// readStorage and writeStorage tolerate storage being unavailable (private
+// windows, blocked site data).
+function readStorage(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // The value lasts for this visit only.
+  }
+}
 
 // ---------------------------------------------------------------- helpers
 
@@ -53,18 +105,18 @@ function rankBadge(rank) {
 }
 
 function monsterLink(m, { current = false } = {}) {
-  return el('a', { class: 'monster-link', href: monsterHash(m.number), 'aria-current': current ? 'true' : null },
+  return el('a', { class: 'monster-link', href: hrefs.monster(m.number), 'aria-current': current ? 'true' : null },
     icon(m.imageUrl, 28), el('span', { class: 'monster-link-name' }, m.name), rankBadge(m.rank));
 }
 
 function ingredientChip(p) {
   if (p.kind === 'family') {
-    return el('a', { class: 'chip chip-family', href: familyHash(p.name) }, ingredientName(p));
+    return el('a', { class: 'chip chip-family', href: hrefs.family(p.name, p.rank) }, ingredientName(p));
   }
   if (!p.monster) {
-    return el('span', { class: 'chip chip-unknown' }, p.name);
+    return el('span', { class: 'chip chip-unknown', title: 'Not in the monster list yet' }, p.name);
   }
-  return el('a', { class: 'chip', href: monsterHash(p.monster.number) }, icon(p.monster.imageUrl, 20), p.monster.name);
+  return el('a', { class: 'chip', href: hrefs.monster(p.monster.number) }, icon(p.monster.imageUrl, 20), p.monster.name);
 }
 
 function recipeBlock(kind, parents, title) {
@@ -90,8 +142,12 @@ function showError(message) {
 
 async function loadTree(number) {
   showError('');
+  const { game } = state;
   try {
     const tree = await api.tree(number, state.depth);
+    if (stale(game)) {
+      return;
+    }
     state.tree = tree;
     state.rootNumber = number;
     state.selectedId = ROOT_ID;
@@ -101,15 +157,21 @@ async function loadTree(number) {
     $('legend').open = false;
     graph.render(toElements(tree), { selectId: ROOT_ID });
   } catch (err) {
-    showError(`Couldn't load that synthesis tree: ${err.message}`);
+    if (!stale(game)) {
+      showError(`Couldn't load that synthesis tree: ${err.message}`);
+    }
   }
 }
 
 async function expand(id, number) {
   // Ignore taps until the new parents have loaded and settled into place.
   graph.setBusy(true);
+  const { game } = state;
   try {
     const subtree = await api.tree(number, 1);
+    if (stale(game)) {
+      return;
+    }
     state.tree = graft(state.tree, id, subtree);
     graph.render(toElements(state.tree), { focusId: id, selectId: id });
     refreshDetailActions(id);
@@ -145,7 +207,7 @@ function onMonsterDoubleTap(data) {
 
 function onFamilyNode(data) {
   state.selectedId = data.id;
-  showFamily(data.family);
+  showFamily(data.family, data.rank);
 }
 
 // ---------------------------------------------------------------- detail panel
@@ -157,7 +219,7 @@ function detailActions(nodeId) {
     return actions;
   }
   if (nodeId !== ROOT_ID) {
-    actions.append(el('a', { class: 'button', href: monsterHash(node.monster.number) }, 'Center graph on this monster'));
+    actions.append(el('a', { class: 'button', href: hrefs.monster(node.monster.number) }, 'Center graph on this monster'));
   }
   if (canCollapse(state.tree, nodeId)) {
     actions.append(el('button', { type: 'button', class: 'button', onclick: () => hideRecipes(nodeId) }, 'Hide its recipes'));
@@ -200,6 +262,11 @@ async function showMonster(number, nodeId) {
   const { monster: m, recipes, usedIn } = data;
   const methods = obtainMethods(m, recipes.length);
   const habitat = habitatRows(m.habitat);
+  const listedAs = monsterNumber(m);
+  const pending = [
+    unconfirmed(m, 'scouting') ? 'where to scout it' : '',
+    unconfirmed(m, 'recipes') ? 'its recipes' : '',
+  ].filter(Boolean);
 
   openDetail(
     el('div', { class: 'detail-head' },
@@ -207,13 +274,14 @@ async function showMonster(number, nodeId) {
       el('div', {},
         el('h2', { class: 'detail-name' }, m.name),
         el('p', { class: 'detail-sub' },
-          el('span', {}, `No. ${m.number}`), rankBadge(m.rank),
-          m.family ? el('a', { href: familyHash(m.family) }, m.family) : null))),
+          listedAs ? el('span', {}, listedAs) : null, rankBadge(m.rank),
+          m.family ? el('a', { href: hrefs.family(m.family) }, m.family) : null))),
     detailActions(nodeId),
     recipes.length ? trackButton(m.number) : null,
 
     el('h3', { class: 'window-title' }, 'How to get it'),
     methods.length ? el('p', {}, methods.join(', ')) : el('p', { class: 'muted' }, 'game8 lists no way to obtain this monster yet.'),
+    pending.length ? el('p', { class: 'muted' }, `game8 hasn't confirmed ${pending.join(' or ')} yet.`) : null,
     habitat.length
       ? el('dl', { class: 'facts' }, habitat.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)]))
       : null,
@@ -221,7 +289,7 @@ async function showMonster(number, nodeId) {
     el('h3', { class: 'window-title' }, recipes.length > 1 ? `Ways to make it (${recipes.length})` : 'Ways to make it'),
     recipes.length
       ? el('ol', { class: 'recipes' }, recipes.map((r) => recipeBlock(r.kind, r.parents)))
-      : el('p', { class: 'muted' }, 'It can’t be synthesized.'),
+      : el('p', { class: 'muted' }, unconfirmed(m, 'recipes') ? 'No recipe is known yet.' : 'It can’t be synthesized.'),
 
     el('h3', { class: 'window-title' }, usedIn.length ? `Used to make (${usedIn.length})` : 'Used to make'),
     usedIn.length
@@ -232,11 +300,11 @@ async function showMonster(number, nodeId) {
   );
 }
 
-async function showFamily(name) {
+async function showFamily(name, rank = '') {
   const token = ++state.detailToken;
   let data;
   try {
-    data = await api.family(name);
+    data = await api.family(name, rank);
   } catch (err) {
     showError(`Couldn't load that family: ${err.message}`);
     return;
@@ -248,9 +316,13 @@ async function showFamily(name) {
     el('div', { class: 'detail-head' },
       data.family.imageUrl ? icon(data.family.imageUrl, 64) : null,
       el('div', {},
-        el('h2', { class: 'detail-name' }, data.family.name),
+        el('h2', { class: 'detail-name' }, rank ? familyName(data.family.name, rank).replace(/^Any /, '') : data.family.name),
         el('p', { class: 'detail-sub' }, `${data.family.count} monsters`))),
-    el('p', {}, 'A family synthesis slot accepts any one of these monsters.'),
+    el('p', {}, rank
+      ? 'This synthesis slot accepts any one of these monsters.'
+      : 'A family synthesis slot accepts any one of these monsters.'),
+    rank ? el('a', { href: hrefs.family(name) }, `Show every ${data.family.name} monster`) : null,
+    data.members.length ? null : el('p', { class: 'muted' }, 'No monster in the list matches yet.'),
     el('ul', { class: 'monster-list' }, data.members.map((m) => el('li', {}, monsterLink(m)))),
   );
 }
@@ -284,7 +356,7 @@ function setupSearch() {
   function pick(m) {
     close();
     input.value = '';
-    location.hash = monsterHash(m.number);
+    location.hash = hrefs.monster(m.number);
     input.blur();
   }
 
@@ -314,9 +386,10 @@ function setupSearch() {
       return;
     }
     const mine = ++token;
+    const { game } = state;
     try {
       const found = await api.search({ q, limit: 12 });
-      if (mine === token) {
+      if (mine === token && !stale(game)) {
         results = found;
         render();
       }
@@ -359,8 +432,12 @@ function setupSearch() {
 
 async function loadBrowse() {
   const list = $('browse-list');
+  const { game, rank, family } = state;
   try {
-    const monsters = await api.search({ rank: state.rank, family: state.family, limit: 1000 });
+    const monsters = await api.search({ rank, family, limit: 1000 });
+    if (stale(game) || rank !== state.rank || family !== state.family) {
+      return;
+    }
     const current = parseHash(location.hash);
     clear(list).append(...monsters.map((m) => el('li', {},
       monsterLink(m, { current: current.view === 'monster' && current.number === m.number }))));
@@ -368,14 +445,16 @@ async function loadBrowse() {
       list.append(el('li', { class: 'muted' }, 'No monsters match both filters.'));
     }
   } catch (err) {
-    clear(list).append(el('li', { class: 'muted' }, `Couldn't load the list: ${err.message}`));
+    if (!stale(game)) {
+      clear(list).append(el('li', { class: 'muted' }, `Couldn't load the list: ${err.message}`));
+    }
   }
 }
 
 function markCurrent() {
   const current = parseHash(location.hash);
   for (const a of $('browse-list').querySelectorAll('a')) {
-    const isCurrent = current.view === 'monster' && a.getAttribute('href') === monsterHash(current.number);
+    const isCurrent = current.view === 'monster' && a.getAttribute('href') === hrefs.monster(current.number);
     if (isCurrent) {
       a.setAttribute('aria-current', 'true');
     } else {
@@ -384,9 +463,10 @@ function markCurrent() {
   }
 }
 
-function setupBrowse() {
-  const ranks = $('rank-filter');
-  const buttons = ['', ...RANKS].map((rank) => el('button', {
+// renderRankFilter draws a button per rank of the current game.
+function renderRankFilter() {
+  const container = clear($('rank-filter'));
+  const buttons = ['', ...ranks()].map((rank) => el('button', {
     type: 'button',
     class: rank ? `rank-button rank-${rank}` : 'rank-button',
     'aria-pressed': String(rank === state.rank),
@@ -397,8 +477,10 @@ function setupBrowse() {
     },
     dataset: { rank },
   }, rank || 'All'));
-  ranks.append(...buttons);
+  container.append(...buttons);
+}
 
+function setupBrowse() {
   $('family-filter').addEventListener('change', (e) => {
     state.family = e.target.value;
     loadBrowse();
@@ -406,70 +488,94 @@ function setupBrowse() {
 }
 
 async function loadFamilies() {
+  const select = $('family-filter');
+  select.replaceChildren(el('option', { value: '' }, 'Every family'));
+  const { game } = state;
   try {
     const families = await api.families();
-    $('family-filter').append(...families.map((f) => el('option', { value: f.name }, `${f.name} (${f.count})`)));
+    if (!stale(game)) {
+      select.append(...families.map((f) => el('option', { value: f.name }, `${f.name} (${f.count})`)));
+    }
   } catch {
     // The filter simply stays at "Every family".
   }
 }
 
+// loadQuickPicks offers the highest-rank monsters the game's data has so
+// far, since a newly released game's list may not reach the top ranks yet.
+const QUICK_PICKS = 12;
+
 async function loadQuickPicks() {
+  const picks = clear($('quick-picks'));
+  const { game } = state;
   try {
-    const top = await api.search({ rank: 'X' });
-    clear($('quick-picks')).append(...top.map((m) => monsterLink(m)));
+    const all = await api.search({ limit: 1000 });
+    if (stale(game)) {
+      return;
+    }
+    const rank = topRank(all, ranks());
+    $('quick-picks-label').textContent = rank ? `Or start with a rank ${rank} monster:` : '';
+    picks.append(...all.filter((m) => m.rank === rank).slice(0, QUICK_PICKS).map((m) => monsterLink(m)));
   } catch {
     // Quick picks are optional.
   }
 }
 
 async function loadStatus() {
+  const { game } = state;
+  let text;
   try {
-    $('status').textContent = statusText(await api.status());
+    text = statusText(await api.status());
   } catch {
-    $('status').textContent = 'Can’t reach the server.';
+    text = 'Can’t reach the server.';
+  }
+  if (!stale(game)) {
+    $('status').textContent = text;
   }
 }
 
 // ---------------------------------------------------------------- tracking
 
-// Tracked monsters live in this browser's localStorage. Each one's lineage
-// (every monster and recipe it could need) is fetched once per page load.
-const TRACKING_KEY = 'dqm-synth:tracking';
-const tracking = {
-  open: null,
-  items: [],
-  books: new Map(),
-  errors: new Map(),
-  loading: new Set(),
-};
+// Tracked monsters live in this browser's localStorage, under a key per
+// game. Each one's lineage (every monster and recipe it could need) is
+// fetched once per page load.
+function emptyTracking() {
+  return {
+    open: null,
+    items: [],
+    books: new Map(),
+    errors: new Map(),
+    loading: new Set(),
+  };
+}
 
+let tracking = emptyTracking();
+
+// loadTracking reads the current game's saved tracking. Lineages already
+// fetched are kept when the same game is reloaded (another tab saved).
 function loadTracking() {
-  try {
-    Object.assign(tracking, restore(localStorage.getItem(TRACKING_KEY)));
-  } catch {
-    // Storage can be unavailable (private windows, blocked site data).
-  }
+  Object.assign(tracking, restore(readStorage(trackingKey(state.game))));
 }
 
 function saveTracking() {
-  try {
-    localStorage.setItem(TRACKING_KEY, serialize(tracking));
-  } catch {
-    // Tracking still works for this visit.
-  }
+  writeStorage(trackingKey(state.game), serialize(tracking));
 }
 
 async function loadBook(target) {
-  tracking.loading.add(target);
+  const mine = tracking;
+  const { game } = state;
+  mine.loading.add(target);
   try {
-    tracking.books.set(target, createBook(await api.lineage(target)));
-    tracking.errors.delete(target);
+    const lineage = await api.lineage(target);
+    mine.books.set(target, createBook(lineage));
+    mine.errors.delete(target);
   } catch (err) {
-    tracking.errors.set(target, err.message);
+    mine.errors.set(target, err.message);
   } finally {
-    tracking.loading.delete(target);
-    renderTracking();
+    mine.loading.delete(target);
+    if (mine === tracking && !stale(game)) {
+      renderTracking();
+    }
   }
 }
 
@@ -508,6 +614,7 @@ function changeTracked(target, update) {
 }
 
 const trackingHandlers = {
+  hrefs,
   onToggle(target) {
     tracking.open = tracking.open === target ? null : target;
     tracking.errors.delete(target);
@@ -592,9 +699,9 @@ function setupTabs() {
       $(`tab-${next}`).focus();
     }
   });
-  // Keep other open tabs of the app in sync.
+  // Keep other open tabs of the app in sync, for the game shown here.
   window.addEventListener('storage', (e) => {
-    if (e.key === TRACKING_KEY) {
+    if (state.game && e.key === trackingKey(state.game)) {
       loadTracking();
       renderTracking();
     }
@@ -625,8 +732,96 @@ function setupToolbar() {
   }).observe($('graph'));
 }
 
+// ---------------------------------------------------------------- games
+
+function setupGames() {
+  const picker = $('game');
+  picker.replaceChildren(...games.map((g) => el('option', { value: g.id }, gameLabel(g))));
+  picker.disabled = games.length < 2;
+  picker.addEventListener('change', (e) => {
+    location.hash = homeHash(e.target.value);
+  });
+}
+
+function gameLabel(g) {
+  const name = g.shortName || g.name;
+  return g.beta ? `${name} (beta)` : name;
+}
+
+// showBeta flags a game whose data is still incomplete, so missing
+// monsters and recipes don't come as a surprise.
+function showBeta(game) {
+  const name = game.shortName || game.name;
+  $('beta-badge').hidden = !game.beta;
+  $('beta-notice').hidden = !game.beta;
+  $('beta-notice').textContent = game.beta
+    ? `${name} support is in beta. game8 is still publishing its monsters, recipes and scouting spots, so some are missing for now.`
+    : '';
+}
+
+// switchGame clears everything shown for the previous game and loads the
+// new one's data and tracking.
+function switchGame(id) {
+  state.game = id;
+  api = createApi(undefined, id);
+  writeStorage(GAME_KEY, id);
+
+  const game = currentGame();
+  $('game').value = id;
+  document.title = `DQM: Synth · ${gameLabel(game)}`;
+  showBeta(game);
+  $('wordmark').setAttribute('href', homeHash(id));
+  for (const item of document.querySelectorAll('[data-recipe-kind]')) {
+    item.hidden = !game.recipeKinds?.includes(item.dataset.recipeKind);
+  }
+
+  state.tree = null;
+  state.rootNumber = null;
+  state.selectedId = null;
+  state.rank = '';
+  state.family = '';
+  state.detailToken += 1;
+  graph.clear();
+  showError('');
+  $('detail').hidden = true;
+  $('stage-empty').hidden = false;
+  $('status').textContent = '';
+
+  tracking = emptyTracking();
+  loadTracking();
+  renderTracking();
+
+  renderRankFilter();
+  loadStatus();
+  loadFamilies();
+  loadQuickPicks();
+  loadBrowse();
+}
+
+// ---------------------------------------------------------------- routing
+
+// canonicalHash rewrites a route for the game it was resolved to, e.g. a
+// link from before games existed, or one naming an unknown game.
+function canonicalHash(r, game) {
+  if (r.view === 'monster') {
+    return monsterHash(game, r.number);
+  }
+  if (r.view === 'family') {
+    return familyHash(game, r.name, r.rank);
+  }
+  return homeHash(game);
+}
+
 function route() {
   const r = parseHash(location.hash);
+  const game = chooseGame(games.map((g) => g.id), r, state.game ?? readStorage(GAME_KEY));
+  if (r.game !== game) {
+    history.replaceState(null, '', canonicalHash(r, game));
+  }
+  if (game !== state.game) {
+    switchGame(game);
+  }
+
   markCurrent();
   if (r.view === 'monster') {
     if (r.number !== state.rootNumber) {
@@ -637,7 +832,7 @@ function route() {
     return;
   }
   if (r.view === 'family') {
-    showFamily(r.name);
+    showFamily(r.name, r.rank);
     return;
   }
   state.rootNumber = null;
@@ -658,19 +853,25 @@ async function init() {
     onMonsterDoubleTap,
     onFamily: onFamilyNode,
   });
+  try {
+    migrateLegacy(localStorage);
+  } catch {
+    // Storage is unavailable; there is nothing to migrate.
+  }
+  try {
+    games = await createApi().games();
+  } catch (err) {
+    showError(`Couldn't reach the server: ${err.message}`);
+    return;
+  }
+  setupGames();
   setupSearch();
   setupBrowse();
   setupToolbar();
   setupTabs();
-  loadTracking();
-  renderTracking();
   window.addEventListener('hashchange', route);
 
-  loadStatus();
   setInterval(loadStatus, 5 * 60 * 1000);
-  loadFamilies();
-  loadQuickPicks();
-  await loadBrowse();
   route();
 }
 

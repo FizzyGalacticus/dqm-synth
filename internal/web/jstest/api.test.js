@@ -44,6 +44,33 @@ describe('api', () => {
     assert.equal(calls[0].init.headers.Accept, 'application/json');
   });
 
+  it('prefixes a game\'s endpoints', async () => {
+    const { fn, calls } = fakeFetch(() => json(200, []));
+    const api = createApi(fn, 'withered-world');
+
+    await api.games();
+    await api.status();
+    await api.search({ q: 'corpse' });
+    await api.monster(641404);
+    await api.tree(641404, 2);
+    await api.lineage(641404);
+    await api.families();
+    await api.family('Undead', 'F');
+    await api.family('Undead');
+
+    assert.deepEqual(calls.map((c) => c.url), [
+      '/api/games',
+      '/api/games/withered-world/status',
+      '/api/games/withered-world/monsters?q=corpse',
+      '/api/games/withered-world/monsters/641404',
+      '/api/games/withered-world/tree/641404?depth=2',
+      '/api/games/withered-world/lineage/641404',
+      '/api/games/withered-world/families',
+      '/api/games/withered-world/families/Undead?rank=F',
+      '/api/games/withered-world/families/Undead',
+    ]);
+  });
+
   it('returns parsed bodies', async () => {
     const api = createApi(fakeFetch(() => json(200, { monsters: 3 })).fn);
     assert.deepEqual(await api.status(), { monsters: 3 });

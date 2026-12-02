@@ -50,14 +50,14 @@ function visit(node, id, nodes, edges) {
 
 function nodeData(node, id) {
   if (node.kind === 'family') {
-    return { id, kind: 'family', label: ingredientName(node), family: node.name };
+    return { id, kind: 'family', label: ingredientName(node), family: node.name, rank: node.rank ?? '' };
   }
   if (!node.monster) {
     return { id, kind: 'unknown', label: `${node.name}\n(not in the list)` };
   }
 
   const m = node.monster;
-  const lines = [m.name, `#${m.number}  Rank ${m.rank}`];
+  const lines = [m.name, m.listNumber ? `#${m.listNumber}  Rank ${m.rank}` : `Rank ${m.rank}`];
   if (node.cycle) {
     lines.push('Repeats a monster above');
   } else if (node.expandable) {

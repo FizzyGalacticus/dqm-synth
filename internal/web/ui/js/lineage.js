@@ -76,7 +76,7 @@ function planMonster(book, entry, id, ancestors, options, isRoot) {
 
 function planIngredient(book, p, id, ancestors, options) {
   if (p.kind === 'family') {
-    return { id, kind: 'family', name: p.name, family: p.name, recipe: DIRECT, leaf: 'family' };
+    return { id, kind: 'family', name: p.name, family: p.name, rank: p.rank ?? '', recipe: DIRECT, leaf: 'family' };
   }
   const entry = p.number ? book.get(p.number) : undefined;
   if (!entry) {
@@ -102,7 +102,7 @@ export function stepKey(node) {
 // leafKey identifies interchangeable leaves.
 export function leafKey(node) {
   if (node.kind === 'family') {
-    return `family:${node.family}`;
+    return node.rank ? `family:${node.family}:${node.rank}` : `family:${node.family}`;
   }
   return node.number ? `monster:${node.number}` : `unknown:${node.name}`;
 }

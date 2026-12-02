@@ -2,9 +2,10 @@
 // expanded into a checklist of what to gather and synthesize next.
 
 import { clear, el } from './dom.js';
-import { imageSrc, recipeShort, recipeText } from './format.js';
+import {
+  familyName, imageSrc, recipeShort, recipeText, unconfirmed,
+} from './format.js';
 import { DIRECT, ROOT, groupSteps, recipeOptions } from './lineage.js';
-import { familyHash, monsterHash } from './router.js';
 
 function icon(url, size) {
   return url
@@ -21,7 +22,7 @@ function progressBar(completed, total, label) {
 // howToGet explains where a gathered monster comes from.
 function howToGet(node) {
   if (node.kind === 'family') {
-    return 'Any monster from this family';
+    return node.rank ? `Any ${node.rank}-rank monster from this family` : 'Any monster from this family';
   }
   if (node.kind === 'unknown') {
     return 'Not in the monster list';
@@ -37,7 +38,13 @@ function howToGet(node) {
   if (node.leaf === 'loop') {
     ways.push('Its recipe needs itself, so get one another way');
   }
-  return ways.length ? ways.join(' or ') : 'Check game8 for how to get it';
+  if (ways.length) {
+    return ways.join(' or ');
+  }
+  if (unconfirmed(m, 'scouting') || unconfirmed(m, 'recipes')) {
+    return "game8 hasn't confirmed how to get it yet";
+  }
+  return 'Check game8 for how to get it';
 }
 
 function optionLabel(option) {
@@ -60,11 +67,12 @@ function recipePicker(item, entry, node, handlers) {
 }
 
 function gatherList(item, book, gather, handlers) {
+  const { hrefs } = handlers;
   return el('ul', { class: 'gather' }, gather.map(({ node, count }) => {
     const entry = node.number ? book.get(node.number) : null;
     const name = node.kind === 'family'
-      ? el('a', { href: familyHash(node.family) }, `Any ${node.family}`)
-      : node.number ? el('a', { href: monsterHash(node.number) }, node.name) : el('span', {}, node.name);
+      ? el('a', { href: hrefs.family(node.family, node.rank) }, familyName(node.family, node.rank))
+      : node.number ? el('a', { href: hrefs.monster(node.number) }, node.name) : el('span', {}, node.name);
     const synthesize = node.leaf === 'direct' && entry
       ? el('button', {
         type: 'button',
@@ -111,7 +119,7 @@ function stepCard(item, book, group, handlers) {
     }
     parts.push(el('span', { class: p.kind === 'family' ? 'chip chip-family' : 'chip' },
       p.monster ? icon(p.monster.imageUrl, 20) : null,
-      p.kind === 'family' ? `Any ${p.family}` : p.name));
+      p.kind === 'family' ? familyName(p.family, p.rank) : p.name));
   });
 
   return el('li', { class: `step recipe-${node.recipeKind}` },
@@ -160,11 +168,11 @@ function checklist(view, handlers) {
       gatherSection(item, book, state.gather, handlers),
       el('h3', { class: 'tracked-heading' }, 'Synthesize next'),
       el('ol', { class: 'steps' }, ready.map((g) => stepCard(item, book, g, handlers))),
-      waiting.length
-        ? el('details', { class: 'tracked-later' },
+      ...(waiting.length
+        ? [el('details', { class: 'tracked-later' },
           el('summary', {}, `Later (${waiting.reduce((n, g) => n + g.ids.length, 0)})`),
-          waitingList(item, book, waiting, handlers))
-        : null,
+          waitingList(item, book, waiting, handlers))]
+        : []),
     );
   }
 
@@ -172,7 +180,7 @@ function checklist(view, handlers) {
     item.done.length
       ? el('button', { type: 'button', class: 'button', onclick: () => handlers.onUndo(item.target) }, 'Undo last step')
       : null,
-    el('a', { class: 'button', href: monsterHash(item.target) }, 'Show graph'),
+    el('a', { class: 'button', href: handlers.hrefs.monster(item.target) }, 'Show graph'),
     item.done.length
       ? el('button', { type: 'button', class: 'button', onclick: () => handlers.onReset(item.target) }, 'Start over')
       : null,
@@ -219,7 +227,8 @@ function row(view, open, handlers) {
 }
 
 // renderTracker draws the tab. views has one entry per tracked monster:
-// { item, book, plan, state, error }.
+// { item, book, plan, state, error }. handlers.hrefs builds links for the
+// current game: monster(number) and family(name, rank).
 export function renderTracker(container, { views, open }, handlers) {
   clear(container);
   if (!views.length) {

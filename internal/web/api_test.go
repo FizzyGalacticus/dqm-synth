@@ -53,7 +53,30 @@ func newTestServer(t *testing.T, opts ...web.Option) *web.Server {
 	require.NoError(t, err)
 
 	provider := &fakeProvider{b: b, status: refresh.Status{Origin: refresh.OriginSource, Monsters: 4, LoadedAt: loadedAt}}
-	return web.NewServer(provider, append([]web.Option{web.WithVersion("1.2.3")}, opts...)...)
+
+	// The second game's recipe calls for "any F-rank Undead".
+	ww, err := bestiary.New([]bestiary.Monster{
+		{Number: 641271, Order: 1, Name: "Slime", Rank: "G", Family: "Slime", Scoutable: true},
+		{Number: 641300, Order: 2, Name: "Skipper", Rank: "G", Family: "Undead"},
+		{Number: 641200, Order: 3, Name: "Ghost", Rank: "F", Family: "Undead"},
+		{Number: 641404, Order: 4, Name: "Walking Corpse", Rank: "F", Family: "Undead", Recipes: []bestiary.Recipe{
+			{Kind: bestiary.RecipeFamily, Parents: []bestiary.Ingredient{
+				{Kind: bestiary.IngredientFamily, Name: "Undead", Rank: "F"},
+				{Kind: bestiary.IngredientFamily, Name: "Slime"},
+			}},
+		}},
+	}, nil)
+	require.NoError(t, err)
+	wwProvider := &fakeProvider{b: ww, status: refresh.Status{Origin: refresh.OriginInitial, Monsters: 4, LoadedAt: loadedAt}}
+
+	s, err := web.NewServer([]web.Game{
+		{ID: "dark-prince", Name: "DQM: The Dark Prince", ShortName: "The Dark Prince",
+			Ranks: []string{"G", "X"}, RecipeKinds: []string{"family", "special", "quadruple"}, Data: provider},
+		{ID: "withered-world", Name: "DQM: The Withered World", ShortName: "The Withered World",
+			Ranks: []string{"G", "F"}, RecipeKinds: []string{"family", "special"}, Beta: true, Data: wwProvider},
+	}, append([]web.Option{web.WithVersion("1.2.3")}, opts...)...)
+	require.NoError(t, err)
+	return s
 }
 
 func get(t *testing.T, h http.Handler, target string) *httptest.ResponseRecorder {
@@ -281,4 +304,91 @@ func TestMethodNotAllowed(t *testing.T) {
 	rec := httptest.NewRecorder()
 	newTestServer(t).ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/api/status", nil))
 	assert.Equal(t, http.StatusMethodNotAllowed, rec.Code)
+}
+
+func TestNewServerValidatesGames(t *testing.T) {
+	p := &fakeProvider{}
+	_, err := web.NewServer(nil)
+	assert.Error(t, err)
+	_, err = web.NewServer([]web.Game{{ID: "a", Data: p}, {ID: "a", Data: p}})
+	assert.Error(t, err, "duplicate ids")
+	_, err = web.NewServer([]web.Game{{ID: "", Data: p}})
+	assert.Error(t, err, "empty id")
+	_, err = web.NewServer([]web.Game{{ID: "a"}})
+	assert.Error(t, err, "no data")
+}
+
+func TestGames(t *testing.T) {
+	rec := get(t, newTestServer(t), "/api/games")
+	require.Equal(t, http.StatusOK, rec.Code)
+	assert.JSONEq(t, `[
+		{"id": "dark-prince", "name": "DQM: The Dark Prince", "shortName": "The Dark Prince",
+		 "ranks": ["G", "X"], "recipeKinds": ["family", "special", "quadruple"]},
+		{"id": "withered-world", "name": "DQM: The Withered World", "shortName": "The Withered World",
+		 "ranks": ["G", "F"], "recipeKinds": ["family", "special"], "beta": true}
+	]`, rec.Body.String())
+}
+
+func TestGameRoutesAreSeparate(t *testing.T) {
+	s := newTestServer(t)
+
+	legacy := get(t, s, "/api/monsters?q=slime")
+	prefixed := get(t, s, "/api/games/dark-prince/monsters?q=slime")
+	require.Equal(t, http.StatusOK, prefixed.Code)
+	assert.JSONEq(t, legacy.Body.String(), prefixed.Body.String(), "unprefixed routes serve the first game")
+
+	ww := decode[[]bestiary.Monster](t, get(t, s, "/api/games/withered-world/monsters?q=slime"))
+	require.Len(t, ww, 1)
+	assert.Equal(t, 641271, ww[0].Number)
+
+	assert.Equal(t, "initial", decode[map[string]any](t, get(t, s, "/api/games/withered-world/status"))["origin"])
+	assert.Equal(t, http.StatusNotFound, get(t, s, "/api/games/withered-world/monsters/3").Code)
+	assert.Equal(t, http.StatusOK, get(t, s, "/api/games/withered-world/lineage/641404").Code)
+
+	rec := get(t, s, "/api/games/nope/monsters")
+	assert.Equal(t, http.StatusNotFound, rec.Code)
+	assert.Equal(t, map[string]string{"error": "game not found"}, decode[map[string]string](t, rec))
+}
+
+func TestRankedFamilyIngredient(t *testing.T) {
+	s := newTestServer(t)
+
+	rec := get(t, s, "/api/games/withered-world/tree/641404")
+	require.Equal(t, http.StatusOK, rec.Code)
+	var tree struct {
+		Recipes []struct {
+			Parents []struct {
+				Kind string `json:"kind"`
+				Name string `json:"name"`
+				Rank string `json:"rank"`
+			} `json:"parents"`
+		} `json:"recipes"`
+	}
+	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &tree))
+	require.Len(t, tree.Recipes, 1)
+	assert.Equal(t, "family", tree.Recipes[0].Parents[0].Kind)
+	assert.Equal(t, "Undead", tree.Recipes[0].Parents[0].Name)
+	assert.Equal(t, "F", tree.Recipes[0].Parents[0].Rank)
+	assert.Empty(t, tree.Recipes[0].Parents[1].Rank)
+
+	type familyResp struct {
+		Family struct {
+			Name  string `json:"name"`
+			Count int    `json:"count"`
+			Rank  string `json:"rank"`
+		} `json:"family"`
+		Members []bestiary.Monster `json:"members"`
+	}
+	all := decode[familyResp](t, get(t, s, "/api/games/withered-world/families/Undead"))
+	assert.Equal(t, 3, all.Family.Count)
+	assert.Empty(t, all.Family.Rank)
+
+	ranked := decode[familyResp](t, get(t, s, "/api/games/withered-world/families/Undead?rank=f"))
+	assert.Equal(t, 2, ranked.Family.Count)
+	assert.Equal(t, "F", ranked.Family.Rank, "the rank is normalized")
+	names := []string{}
+	for _, m := range ranked.Members {
+		names = append(names, m.Name)
+	}
+	assert.Equal(t, []string{"Ghost", "Walking Corpse"}, names, "listing order, F-rank only")
 }

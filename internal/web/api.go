@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/FizzyGalacticus/dqm-synth/internal/bestiary"
 	"github.com/FizzyGalacticus/dqm-synth/internal/refresh"
@@ -55,6 +56,8 @@ type lineageResponse struct {
 type familyView struct {
 	bestiary.Family
 	Count int `json:"count"`
+	// Rank is set when the members were limited to one rank.
+	Rank string `json:"rank,omitempty"`
 }
 
 type familyResponse struct {
@@ -62,22 +65,48 @@ type familyResponse struct {
 	Members []bestiary.Monster `json:"members"`
 }
 
-// api implements the JSON endpoints against the current bestiary.
+// api implements the JSON endpoints against each game's current bestiary.
 type api struct {
-	data    refresh.Provider
+	games   []Game
 	version string
 }
 
-func (a *api) status(w http.ResponseWriter, _ *http.Request) {
-	b := a.data.Current()
+// gameHandler serves a request for one game.
+type gameHandler func(w http.ResponseWriter, r *http.Request, g Game)
+
+// withGame resolves the {game} path value, defaulting to the first game for
+// the unprefixed endpoints.
+func (a *api) withGame(h gameHandler) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		id := r.PathValue("game")
+		if id == "" {
+			h(w, r, a.games[0])
+			return
+		}
+		for _, g := range a.games {
+			if g.ID == id {
+				h(w, r, g)
+				return
+			}
+		}
+		writeError(w, http.StatusNotFound, "game not found")
+	}
+}
+
+func (a *api) listGames(w http.ResponseWriter, _ *http.Request) {
+	writeJSON(w, http.StatusOK, a.games)
+}
+
+func (a *api) status(w http.ResponseWriter, _ *http.Request, g Game) {
+	b := g.Data.Current()
 	writeJSON(w, http.StatusOK, statusResponse{
-		Status:   a.data.Status(),
+		Status:   g.Data.Status(),
 		Version:  a.version,
 		Families: len(b.Families()),
 	})
 }
 
-func (a *api) search(w http.ResponseWriter, r *http.Request) {
+func (a *api) search(w http.ResponseWriter, r *http.Request, g Game) {
 	q := r.URL.Query()
 	limit := defaultSearchLimit
 	if raw := q.Get("limit"); raw != "" {
@@ -89,7 +118,7 @@ func (a *api) search(w http.ResponseWriter, r *http.Request) {
 		limit = min(n, maxSearchLimit)
 	}
 
-	results := a.data.Current().Search(bestiary.Query{
+	results := g.Data.Current().Search(bestiary.Query{
 		Text:   q.Get("q"),
 		Rank:   q.Get("rank"),
 		Family: q.Get("family"),
@@ -101,8 +130,8 @@ func (a *api) search(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, results)
 }
 
-func (a *api) monster(w http.ResponseWriter, r *http.Request) {
-	b := a.data.Current()
+func (a *api) monster(w http.ResponseWriter, r *http.Request, g Game) {
+	b := g.Data.Current()
 	m, ok := lookupMonster(w, r, b)
 	if !ok {
 		return
@@ -131,8 +160,8 @@ func (a *api) monster(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, resp)
 }
 
-func (a *api) tree(w http.ResponseWriter, r *http.Request) {
-	b := a.data.Current()
+func (a *api) tree(w http.ResponseWriter, r *http.Request, g Game) {
+	b := g.Data.Current()
 	m, ok := lookupMonster(w, r, b)
 	if !ok {
 		return
@@ -153,8 +182,8 @@ func (a *api) tree(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, node)
 }
 
-func (a *api) lineage(w http.ResponseWriter, r *http.Request) {
-	b := a.data.Current()
+func (a *api) lineage(w http.ResponseWriter, r *http.Request, g Game) {
+	b := g.Data.Current()
 	m, ok := lookupMonster(w, r, b)
 	if !ok {
 		return
@@ -163,8 +192,8 @@ func (a *api) lineage(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, lineageResponse{Target: m.Number, Monsters: entries})
 }
 
-func (a *api) families(w http.ResponseWriter, _ *http.Request) {
-	b := a.data.Current()
+func (a *api) families(w http.ResponseWriter, _ *http.Request, g Game) {
+	b := g.Data.Current()
 	out := make([]familyView, 0, len(b.Families()))
 	for _, f := range b.Families() {
 		out = append(out, familyView{Family: f, Count: len(b.Members(f.Name))})
@@ -172,19 +201,25 @@ func (a *api) families(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, out)
 }
 
-func (a *api) family(w http.ResponseWriter, r *http.Request) {
-	b := a.data.Current()
+// family lists a family's members; ?rank= limits them to one rank, for
+// recipes that call for e.g. "any F-rank Undead".
+func (a *api) family(w http.ResponseWriter, r *http.Request, g Game) {
+	b := g.Data.Current()
 	f, ok := b.Family(r.PathValue("name"))
 	if !ok {
 		writeError(w, http.StatusNotFound, "family not found")
 		return
 	}
-	members := b.Members(f.Name)
-	for i := range members {
-		members[i] = summary(members[i])
+	rank := strings.ToUpper(strings.TrimSpace(r.URL.Query().Get("rank")))
+	all := b.Members(f.Name)
+	members := make([]bestiary.Monster, 0, len(all))
+	for _, m := range all {
+		if rank == "" || strings.EqualFold(m.Rank, rank) {
+			members = append(members, summary(m))
+		}
 	}
 	writeJSON(w, http.StatusOK, familyResponse{
-		Family:  familyView{Family: f, Count: len(members)},
+		Family:  familyView{Family: f, Count: len(members), Rank: rank},
 		Members: members,
 	})
 }

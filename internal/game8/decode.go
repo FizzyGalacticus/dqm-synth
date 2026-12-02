@@ -1,5 +1,6 @@
 // Package game8 adapts the monster data published by game8.co's Dragon Quest
-// Monsters: The Dark Prince synthesis tools into a bestiary.
+// Monsters: The Dark Prince synthesis tools into a bestiary, and holds the
+// HTTP plumbing shared with the other games' adapters (see package withered).
 //
 // game8 publishes the data as "tool structural mappings" in a few slightly
 // different shapes. Parents may be referenced by name (including families
@@ -174,14 +175,15 @@ func (c *converter) monster(rm rawMonster) (bestiary.Monster, error) {
 	name := strings.TrimSpace(rm.Name)
 
 	return bestiary.Monster{
-		Number:    number,
-		Name:      name,
-		Rank:      strings.TrimSpace(rm.Rank),
-		Family:    c.familyOf(id, name, rm.Type),
-		URL:       rm.URL,
-		ImageURL:  firstNonEmpty(rm.ImageURL, rm.Icon),
-		EggType:   strings.TrimSpace(rm.EggType),
-		Scoutable: strings.TrimSpace(rm.IsScout) == yes,
+		Number:     number,
+		ListNumber: number,
+		Name:       name,
+		Rank:       strings.TrimSpace(rm.Rank),
+		Family:     c.familyOf(id, name, rm.Type),
+		URL:        rm.URL,
+		ImageURL:   firstNonEmpty(rm.ImageURL, rm.Icon),
+		EggType:    strings.TrimSpace(rm.EggType),
+		Scoutable:  strings.TrimSpace(rm.IsScout) == yes,
 		Habitat: bestiary.Habitat{
 			Field:   englishList(rm.Field),
 			Season:  englishList(rm.Season),

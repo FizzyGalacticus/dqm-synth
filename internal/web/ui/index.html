@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Search Dragon Quest Monsters: The Dark Prince monsters and see every way to synthesize them.">
+  <meta name="description" content="Search Dragon Quest Monsters: The Dark Prince and The Withered World monsters and see every way to synthesize them.">
   <title>DQM: Synth</title>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
@@ -13,7 +13,14 @@
 </head>
 <body>
   <header class="masthead">
-    <a class="wordmark" href="#/" aria-label="DQM: Synth home">DQM<span class="wordmark-colon">:</span> Synth</a>
+    <a id="wordmark" class="wordmark" href="#/" aria-label="DQM: Synth home">DQM<span class="wordmark-colon">:</span> Synth</a>
+
+    <label class="game-picker">
+      <span class="game-picker-label">Game</span>
+      <select id="game"></select>
+    </label>
+    <span id="beta-badge" class="beta-badge" hidden
+          title="This game's data is still incomplete">Beta</span>
 
     <div class="search window" role="search">
       <label class="visually-hidden" for="search-input">Search monsters</label>
@@ -26,6 +33,7 @@
 
   <main class="layout">
     <aside class="browse window" aria-label="Monsters and tracking">
+      <p id="beta-notice" class="beta-notice" role="note" hidden></p>
       <div class="tabs" role="tablist">
         <button type="button" role="tab" id="tab-list" class="tab" aria-selected="true" aria-controls="panel-list">Monster list</button>
         <button type="button" role="tab" id="tab-tracking" class="tab" aria-selected="false" aria-controls="panel-tracking" tabindex="-1">Tracking<span id="tracking-count" class="tab-count"></span></button>
@@ -52,7 +60,7 @@
       <div id="stage-empty" class="stage-empty window">
         <h1 class="stage-empty-title">Which monster do you want to make?</h1>
         <p>Search above or pick one from the list. The graph shows every way to synthesize it, and you can keep expanding the parents until you reach monsters you can scout.</p>
-        <p class="stage-empty-picks-label">Or start with a top-rank monster:</p>
+        <p id="quick-picks-label" class="stage-empty-picks-label"></p>
         <div id="quick-picks" class="chips"></div>
       </div>
 
@@ -75,9 +83,9 @@
         <summary>How to read this</summary>
         <p>Each tag is one way to make the monster above it. Everything that feeds into the same tag is needed together.</p>
         <ul class="legend-keys">
-          <li><span class="swatch swatch-family"></span>Family synthesis: any two monsters of those families</li>
-          <li><span class="swatch swatch-special"></span>Special synthesis: these exact monsters</li>
-          <li><span class="swatch swatch-quadruple"></span>4-way synthesis: four monsters at once</li>
+          <li data-recipe-kind="family"><span class="swatch swatch-family"></span>Family synthesis: any monster of each family shown (and of that rank, if one is named)</li>
+          <li data-recipe-kind="special"><span class="swatch swatch-special"></span>Special synthesis: these exact monsters</li>
+          <li data-recipe-kind="quadruple"><span class="swatch swatch-quadruple"></span>4-way synthesis: four monsters at once</li>
           <li><span class="swatch swatch-expand"></span>Dashed gold border: tap to show its recipes</li>
           <li><span class="swatch swatch-collapse"></span>Double-tap a monster to hide its recipes again</li>
         </ul>

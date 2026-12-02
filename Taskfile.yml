@@ -8,6 +8,7 @@ vars:
     sh: git describe --tags --always --dirty 2>/dev/null || echo dev
   LDFLAGS: -s -w -X main.version={{.VERSION}}
   SNAPSHOT_DIR: internal/game8/snapshot
+  WW_SNAPSHOT: internal/game8/withered/snapshot/withered-world.json
   GAME8_REFERER: https://game8.co/games/DQM-Dark-Prince/archives/435994
 
 tasks:
@@ -25,6 +26,7 @@ tasks:
       - go.sum
       - internal/web/ui/**/*
       - internal/game8/snapshot/*.json
+      - internal/game8/withered/snapshot/*.json
     generates:
       - bin/{{.BINARY}}
     env:
@@ -94,7 +96,7 @@ tasks:
       - task: test
 
   snapshot:update:
-    desc: Refresh the game8 data built into the binary
+    desc: Refresh the game8 data built into the binary (both games)
     cmds:
       - >-
         curl -fsSL --referer "{{.GAME8_REFERER}}" -H "Accept: application/json"
@@ -103,6 +105,8 @@ tasks:
         curl -fsSL --referer "{{.GAME8_REFERER}}" -H "Accept: application/json"
         -o {{.SNAPSHOT_DIR}}/families.json https://game8.co/api/tool_structural_mappings/174.json
       - go test ./internal/game8 -run TestSnapshot -count=1
+      - go run ./cmd/ww-snapshot -o {{.WW_SNAPSHOT}}
+      - go test ./internal/game8/withered -run TestSnapshot -count=1
 
   docker:build:
     desc: Build the minimal scratch-based Docker image

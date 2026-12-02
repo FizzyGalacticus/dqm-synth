@@ -10,7 +10,8 @@ type NodeKind string
 const (
 	// NodeMonster is a node for a specific (possibly unresolved) monster.
 	NodeMonster NodeKind = "monster"
-	// NodeFamily is a node for "any monster of this family".
+	// NodeFamily is a node for "any monster of this family", optionally of
+	// one rank only.
 	NodeFamily NodeKind = "family"
 )
 
@@ -19,6 +20,8 @@ const (
 type TreeNode struct {
 	Kind NodeKind `json:"kind"`
 	Name string   `json:"name"`
+	// Rank limits a family node to monsters of one rank.
+	Rank string `json:"rank,omitempty"`
 	// Monster is set for monster nodes that resolve to a known monster.
 	Monster *Monster `json:"monster,omitempty"`
 	// Recipes is populated when the node was expanded.
@@ -75,7 +78,7 @@ func (b *Bestiary) expand(m Monster, depth int, path map[int]bool) TreeNode {
 
 func (b *Bestiary) ingredientNode(p Ingredient, depth int, path map[int]bool) TreeNode {
 	if p.Kind == IngredientFamily {
-		return TreeNode{Kind: NodeFamily, Name: p.Name}
+		return TreeNode{Kind: NodeFamily, Name: p.Name, Rank: p.Rank}
 	}
 	parent, ok := b.Monster(p.Number)
 	if !ok {

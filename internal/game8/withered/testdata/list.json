@@ -1,0 +1,21 @@
+{
+ "toolKey": "collection_browser",
+ "collectionArraySchema": {
+  "collectionItems": [
+   {"id": "1", "name": "Slime", "imageUrl": "https://img.game8.co/slime", "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/100", "sortNumber": "", "family": "Slime", "rank": "G", "eggType": "", "scoutLocation": "Witherwood Plains"},
+   {"id": "2", "name": "Walking Corpse", "imageUrl": "https://img.game8.co/corpse", "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/300", "sortNumber": "", "family": "Undead", "rank": "F", "eggType": "", "scoutLocation": ""},
+   {"id": "3", "name": "Lips ", "imageUrl": "https://img.game8.co/lips", "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/200", "sortNumber": "7", "family": "Nature", "rank": "G", "eggType": "", "scoutLocation": ""},
+   {"id": "4", "name": "Goonache Goodie", "imageUrl": "https://img.game8.co/goonache", "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/400", "sortNumber": "", "family": "Slime", "rank": "F", "eggType": "", "scoutLocation": ""},
+   {"id": "5", "name": "No Page Yet", "imageUrl": "", "url": "", "sortNumber": "", "family": "Demon", "rank": "G", "eggType": "", "scoutLocation": ""}
+  ]
+ },
+ "filters": [
+  {"id": "family", "options": [
+   {"value": "Slime", "iconMappingKey": "typeSlime"},
+   {"value": "Undead", "iconMappingKey": "typeUndead"},
+   {"value": "???", "iconMappingKey": "type???"}
+  ]},
+  {"id": "rank", "options": [{"value": "G", "iconMappingKey": "rankG"}]}
+ ],
+ "iconMapping": {"typeSlime": "https://img.game8.jp/slime-family.png", "typeUndead": "https://img.game8.jp/undead.png"}
+}

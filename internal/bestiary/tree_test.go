@@ -109,3 +109,23 @@ func TestTreeClampsDepth(t *testing.T) {
 	require.True(t, ok)
 	assert.Len(t, huge.Recipes, 2)
 }
+
+func TestTreeRankedFamily(t *testing.T) {
+	b, err := bestiary.New([]bestiary.Monster{
+		{Number: 1, Name: "Walking Corpse", Recipes: []bestiary.Recipe{{
+			Kind: bestiary.RecipeFamily,
+			Parents: []bestiary.Ingredient{
+				{Kind: bestiary.IngredientFamily, Name: "Undead", Rank: "F"},
+				{Kind: bestiary.IngredientFamily, Name: "Beast"},
+			},
+		}}},
+	}, nil)
+	require.NoError(t, err)
+
+	node, ok := b.Tree(1, 1)
+	require.True(t, ok)
+	assert.Equal(t, []bestiary.TreeNode{
+		{Kind: bestiary.NodeFamily, Name: "Undead", Rank: "F"},
+		{Kind: bestiary.NodeFamily, Name: "Beast"},
+	}, node.Recipes[0].Parents)
+}

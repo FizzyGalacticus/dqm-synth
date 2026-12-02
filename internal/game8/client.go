@@ -2,11 +2,8 @@ package game8
 
 import (
 	"context"
-	"errors"
 	"fmt"
-	"io"
 	"net/http"
-	"time"
 
 	"github.com/FizzyGalacticus/dqm-synth/internal/bestiary"
 )
@@ -23,12 +20,7 @@ const (
 	DefaultReferer = "https://game8.co/games/DQM-Dark-Prince/archives/435994"
 
 	defaultUserAgent = "github.com/FizzyGalacticus/dqm-synth/1.0 (+https://game8.co/games/DQM-Dark-Prince/archives/435994)"
-	defaultMaxBytes  = 32 << 20
-	defaultTimeout   = 30 * time.Second
 )
-
-// ErrTooLarge is returned when a response exceeds the configured size limit.
-var ErrTooLarge = errors.New("game8: response too large")
 
 // ClientOption configures a Client.
 type ClientOption func(*Client)
@@ -124,32 +116,6 @@ func (c *Client) document(ctx context.Context, url string) (*Document, error) {
 }
 
 func (c *Client) get(ctx context.Context, url string) ([]byte, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
-	if err != nil {
-		return nil, fmt.Errorf("game8: build request: %w", err)
-	}
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", c.userAgent)
-	if c.referer != "" {
-		req.Header.Set("Referer", c.referer)
-	}
-
-	resp, err := c.http.Do(req)
-	if err != nil {
-		return nil, fmt.Errorf("game8: get %s: %w", url, err)
-	}
-	defer func() { _ = resp.Body.Close() }()
-
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("game8: get %s: unexpected status %s", url, resp.Status)
-	}
-
-	data, err := io.ReadAll(io.LimitReader(resp.Body, c.maxBytes+1))
-	if err != nil {
-		return nil, fmt.Errorf("game8: read %s: %w", url, err)
-	}
-	if int64(len(data)) > c.maxBytes {
-		return nil, fmt.Errorf("%w: %s exceeds %d bytes", ErrTooLarge, url, c.maxBytes)
-	}
-	return data, nil
+	f := Fetcher{HTTP: c.http, Referer: c.referer, UserAgent: c.userAgent, MaxBytes: c.maxBytes}
+	return f.Get(ctx, url, "application/json")
 }

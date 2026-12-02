@@ -17,6 +17,7 @@ import (
 	"github.com/stretchr/testify/require"
 
 	"github.com/FizzyGalacticus/dqm-synth/internal/game8"
+	"github.com/FizzyGalacticus/dqm-synth/internal/game8/withered"
 )
 
 func env(values map[string]string) func(string) string {
@@ -33,6 +34,8 @@ func TestParseConfigDefaults(t *testing.T) {
 	assert.Equal(t, game8.DefaultRecipesURL, cfg.recipesURL)
 	assert.Equal(t, game8.DefaultFamiliesURL, cfg.familiesURL)
 	assert.Equal(t, game8.DefaultReferer, cfg.referer)
+	assert.Equal(t, withered.DefaultListURL, cfg.wwListURL)
+	assert.Equal(t, withered.DefaultReferer, cfg.wwReferer)
 	assert.False(t, cfg.offline)
 	assert.Equal(t, slog.LevelInfo, cfg.logLevel)
 	assert.Equal(t, "text", cfg.logFormat)
@@ -71,6 +74,7 @@ func TestParseConfigErrors(t *testing.T) {
 		{name: "interval too short", args: []string{"-refresh-interval", "5s"}, want: "at least 1m"},
 		{name: "retry too short", args: []string{"-retry-interval", "1ms"}, want: "at least 1s"},
 		{name: "missing recipes url", args: []string{"-recipes-url", ""}, want: "-recipes-url is required"},
+		{name: "missing withered world list url", args: []string{"-ww-list-url", ""}, want: "-ww-list-url is required"},
 		{name: "bad log format", args: []string{"-log-format", "xml"}, want: "text or json"},
 		{name: "bad log level", args: []string{"-log-level", "loud"}, want: "log-level"},
 		{name: "stray args", args: []string{"serve"}, want: "unexpected arguments: serve"},
@@ -84,7 +88,7 @@ func TestParseConfigErrors(t *testing.T) {
 		})
 	}
 
-	_, err := parseConfig([]string{"-recipes-url", "", "-offline"}, env(nil), io.Discard)
+	_, err := parseConfig([]string{"-recipes-url", "", "-ww-list-url", "", "-offline"}, env(nil), io.Discard)
 	assert.NoError(t, err, "offline mode needs no recipes URL")
 }
 
@@ -185,6 +189,13 @@ func TestServeOffline(t *testing.T) {
 	assert.Equal(t, "initial", status.Origin)
 	assert.Greater(t, status.Monsters, 500)
 
+	resp, err = http.Get(base + "/api/games/withered-world/status")
+	require.NoError(t, err)
+	defer func() { assert.NoError(t, resp.Body.Close()) }()
+	require.NoError(t, json.NewDecoder(resp.Body).Decode(&status))
+	assert.Equal(t, "initial", status.Origin)
+	assert.Greater(t, status.Monsters, 100)
+
 	cancel()
 	waitStopped(t, errc)
 }
@@ -206,6 +217,8 @@ func TestServeRefreshesFromGame8(t *testing.T) {
 	base, cancel, errc := startServe(t, config{
 		recipesURL:      upstream.URL,
 		referer:         "https://game8.co/x",
+		wwListURL:       upstream.URL,
+		wwReferer:       "https://game8.co/x",
 		refreshInterval: time.Hour,
 		retryInterval:   time.Hour,
 	})

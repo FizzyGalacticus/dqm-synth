@@ -48,14 +48,15 @@ func TestBuildByName(t *testing.T) {
 	slime, ok := b.Monster(1)
 	require.True(t, ok)
 	assert.Equal(t, bestiary.Monster{
-		Number:    1,
-		Name:      "Slime",
-		Rank:      "G",
-		URL:       "https://example.com/slime",
-		ImageURL:  "https://img.example.com/slime.png",
-		EggType:   "White",
-		Scoutable: true,
-		Habitat:   bestiary.Habitat{Field: "(Terrestria) Plains", Season: "Any Season", Weather: "Clear, Sandstorm"},
+		Number:     1,
+		ListNumber: 1,
+		Name:       "Slime",
+		Rank:       "G",
+		URL:        "https://example.com/slime",
+		ImageURL:   "https://img.example.com/slime.png",
+		EggType:    "White",
+		Scoutable:  true,
+		Habitat:    bestiary.Habitat{Field: "(Terrestria) Plains", Season: "Any Season", Weather: "Clear, Sandstorm"},
 	}, slime)
 
 	shell, ok := b.Monster(2)

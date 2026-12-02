@@ -141,3 +141,20 @@ func TestUsedIn(t *testing.T) {
 	assert.Equal(t, []bestiary.Usage{{Child: 5, Recipe: 0}}, b.UsedIn(5))
 	assert.Empty(t, b.UsedIn(6))
 }
+
+func TestOrderOverridesNumber(t *testing.T) {
+	b, err := bestiary.New([]bestiary.Monster{
+		{Number: 300, Order: 1, Name: "First", Family: "Undead"},
+		{Number: 100, Order: 3, Name: "Third", Family: "Undead"},
+		{Number: 200, Order: 2, Name: "Second", Family: "Undead"},
+	}, nil)
+	require.NoError(t, err)
+
+	var names []string
+	for _, m := range b.Monsters() {
+		names = append(names, m.Name)
+	}
+	assert.Equal(t, []string{"First", "Second", "Third"}, names)
+	assert.Equal(t, "First", b.Members("Undead")[0].Name)
+	assert.Equal(t, "First", b.Search(bestiary.Query{})[0].Name)
+}

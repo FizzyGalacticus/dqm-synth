@@ -1,4 +1,8 @@
 // Thin client for the JSON API. The fetch function is injectable for tests.
+//
+// createApi(fetch, game) talks to one game's endpoints under
+// /api/games/{game}; without a game it uses the unprefixed endpoints, which
+// serve the server's default game.
 
 export class ApiError extends Error {
   constructor(message, status) {
@@ -8,7 +12,9 @@ export class ApiError extends Error {
   }
 }
 
-export function createApi(fetchFn = globalThis.fetch.bind(globalThis)) {
+export function createApi(fetchFn = globalThis.fetch.bind(globalThis), game = '') {
+  const base = game ? `/api/games/${encodeURIComponent(game)}` : '/api';
+
   async function get(path, params = {}) {
     const query = new URLSearchParams();
     for (const [key, value] of Object.entries(params)) {
@@ -35,12 +41,13 @@ export function createApi(fetchFn = globalThis.fetch.bind(globalThis)) {
   }
 
   return {
-    status: () => get('/api/status'),
-    search: ({ q, rank, family, limit } = {}) => get('/api/monsters', { q, rank, family, limit }),
-    monster: (number) => get(`/api/monsters/${number}`),
-    tree: (number, depth) => get(`/api/tree/${number}`, { depth }),
-    lineage: (number) => get(`/api/lineage/${number}`),
-    families: () => get('/api/families'),
-    family: (name) => get(`/api/families/${encodeURIComponent(name)}`),
+    games: () => get('/api/games'),
+    status: () => get(`${base}/status`),
+    search: ({ q, rank, family, limit } = {}) => get(`${base}/monsters`, { q, rank, family, limit }),
+    monster: (number) => get(`${base}/monsters/${number}`),
+    tree: (number, depth) => get(`${base}/tree/${number}`, { depth }),
+    lineage: (number) => get(`${base}/lineage/${number}`),
+    families: () => get(`${base}/families`),
+    family: (name, rank) => get(`${base}/families/${encodeURIComponent(name)}`, { rank }),
   };
 }

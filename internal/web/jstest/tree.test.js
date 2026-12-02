@@ -5,7 +5,7 @@ import {
   ROOT_ID, canCollapse, collapse, graft, nodeAt, parsePath, replaceAt, toElements,
 } from '../ui/js/tree.js';
 
-const summary = (number, name, rank = 'G', imageUrl = '') => ({ number, name, rank, imageUrl });
+const summary = (number, name, rank = 'G', imageUrl = '') => ({ number, listNumber: number, name, rank, imageUrl });
 
 // Healslime = special(Slime + Dracky) | family(Slime Family + Demon Family)
 // where Dracky is depth-limited and Slime has no recipes.
@@ -200,3 +200,19 @@ describe('canCollapse', () => {
     assert.equal(canCollapse(null, 'n/r0/p1'), false, 'no tree');
   });
 });
+
+describe('games without list numbers', () => {
+  it('labels monsters by rank only and keeps family ranks', () => {
+    const { nodes } = toElements({
+      kind: 'monster',
+      name: 'Walking Corpse',
+      monster: { number: 641404, name: 'Walking Corpse', rank: 'F' },
+      recipes: [{ kind: 'family', parents: [{ kind: 'family', name: 'Undead', rank: 'F' }] }],
+    });
+    assert.equal(nodes[0].label, 'Walking Corpse\nRank F');
+    assert.equal(nodes[0].number, 641404);
+    const family = nodes.find((n) => n.kind === 'family');
+    assert.deepEqual([family.label, family.family, family.rank], ['Any F-rank Undead', 'Undead', 'F']);
+  });
+});
+

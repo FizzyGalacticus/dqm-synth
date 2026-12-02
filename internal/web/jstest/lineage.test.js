@@ -201,10 +201,40 @@ describe('groupSteps', () => {
   });
 });
 
+describe('ranked family slots', () => {
+  it('keeps the rank on the leaf and gathers ranks separately', () => {
+    const lineage = {
+      target: 10,
+      monsters: [{
+        monster: {
+          number: 10,
+          name: 'Walking Corpse',
+          recipes: [{
+            kind: 'family',
+            parents: [{ kind: 'family', name: 'Undead', rank: 'F' }, { kind: 'family', name: 'Undead' }],
+          }],
+        },
+        best: 0,
+        leaves: 2,
+      }],
+    };
+    const plan = buildPlan(createBook(lineage), 10);
+    assert.deepEqual(plan.parents.map((p) => [p.family, p.rank, p.leaf]), [
+      ['Undead', 'F', 'family'],
+      ['Undead', '', 'family'],
+    ]);
+    assert.deepEqual(evaluate(plan, []).gather.map((g) => [g.key, g.count]), [
+      ['family:Undead:F', 1], ['family:Undead', 1],
+    ]);
+  });
+});
+
 describe('keys and ids', () => {
   it('builds keys', () => {
     assert.equal(stepKey({ number: 2, recipe: 0 }), '2:0');
     assert.equal(leafKey({ kind: 'family', family: 'Slime Family' }), 'family:Slime Family');
+    assert.equal(leafKey({ kind: 'family', family: 'Undead', rank: 'F' }), 'family:Undead:F');
+    assert.notEqual(leafKey({ kind: 'family', family: 'Undead', rank: 'F' }), leafKey({ kind: 'family', family: 'Undead', rank: 'G' }));
     assert.equal(leafKey({ kind: 'monster', number: 7 }), 'monster:7');
     assert.equal(leafKey({ kind: 'unknown', name: 'Ghost' }), 'unknown:Ghost');
   });

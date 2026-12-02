@@ -1,8 +1,13 @@
 // Package web serves the DQM: Synth JSON API and the embedded browser UI.
+//
+// Each game has its own data under /api/games/{game}/. The original
+// unprefixed endpoints (/api/monsters, ...) remain as aliases for the first
+// game, so existing links and clients keep working.
 package web
 
 import (
 	"embed"
+	"fmt"
 	"io/fs"
 	"log/slog"
 	"net/http"
@@ -35,9 +40,29 @@ func WithImageProxy(p *ImageProxy) Option {
 	return func(s *Server) { s.images = p }
 }
 
+// Game is one game whose monsters the server offers.
+type Game struct {
+	// ID is used in URLs and to keep each game's browser data apart, e.g.
+	// "withered-world".
+	ID string `json:"id"`
+	// Name is the full title, e.g. "Dragon Quest Monsters: The Withered World".
+	Name string `json:"name"`
+	// ShortName fits a picker, e.g. "The Withered World".
+	ShortName string `json:"shortName"`
+	// Ranks lists the ranks from lowest to highest.
+	Ranks []string `json:"ranks"`
+	// RecipeKinds lists the kinds of synthesis the game has.
+	RecipeKinds []string `json:"recipeKinds"`
+	// Beta marks a game whose data is known to be incomplete, so the UI
+	// can set expectations.
+	Beta bool `json:"beta,omitempty"`
+	// Data serves the game's current bestiary.
+	Data refresh.Provider `json:"-"`
+}
+
 // Server routes API, image and UI requests.
 type Server struct {
-	data    refresh.Provider
+	games   []Game
 	images  *ImageProxy
 	logger  *slog.Logger
 	version string
@@ -46,10 +71,21 @@ type Server struct {
 
 var _ http.Handler = (*Server)(nil)
 
-// NewServer returns a Server backed by the given data provider.
-func NewServer(data refresh.Provider, opts ...Option) *Server {
+// NewServer returns a Server for the given games. The first game also
+// answers the unprefixed API endpoints. Game IDs must be unique.
+func NewServer(games []Game, opts ...Option) (*Server, error) {
+	if len(games) == 0 {
+		return nil, fmt.Errorf("web: no games")
+	}
+	seen := map[string]bool{}
+	for _, g := range games {
+		if g.ID == "" || seen[g.ID] || g.Data == nil {
+			return nil, fmt.Errorf("web: game %q needs a unique id and data", g.ID)
+		}
+		seen[g.ID] = true
+	}
 	s := &Server{
-		data:    data,
+		games:   games,
 		images:  NewImageProxy(),
 		logger:  slog.New(slog.DiscardHandler),
 		version: "dev",
@@ -58,24 +94,27 @@ func NewServer(data refresh.Provider, opts ...Option) *Server {
 		opt(s)
 	}
 	s.handler = s.routes()
-	return s
+	return s, nil
 }
 
 func (s *Server) routes() http.Handler {
 	mux := http.NewServeMux()
-	api := &api{data: s.data, version: s.version}
+	api := &api{games: s.games, version: s.version}
 
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		_, _ = w.Write([]byte("ok\n"))
 	})
-	mux.HandleFunc("GET /api/status", api.status)
-	mux.HandleFunc("GET /api/monsters", api.search)
-	mux.HandleFunc("GET /api/monsters/{number}", api.monster)
-	mux.HandleFunc("GET /api/tree/{number}", api.tree)
-	mux.HandleFunc("GET /api/lineage/{number}", api.lineage)
-	mux.HandleFunc("GET /api/families", api.families)
-	mux.HandleFunc("GET /api/families/{name}", api.family)
+	mux.HandleFunc("GET /api/games", api.listGames)
+	for _, prefix := range []string{"/api/games/{game}", "/api"} {
+		mux.HandleFunc("GET "+prefix+"/status", api.withGame(api.status))
+		mux.HandleFunc("GET "+prefix+"/monsters", api.withGame(api.search))
+		mux.HandleFunc("GET "+prefix+"/monsters/{number}", api.withGame(api.monster))
+		mux.HandleFunc("GET "+prefix+"/tree/{number}", api.withGame(api.tree))
+		mux.HandleFunc("GET "+prefix+"/lineage/{number}", api.withGame(api.lineage))
+		mux.HandleFunc("GET "+prefix+"/families", api.withGame(api.families))
+		mux.HandleFunc("GET "+prefix+"/families/{name}", api.withGame(api.family))
+	}
 	mux.HandleFunc("GET /api/", func(w http.ResponseWriter, _ *http.Request) {
 		writeError(w, http.StatusNotFound, "not found")
 	})

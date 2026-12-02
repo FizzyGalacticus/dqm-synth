@@ -1,6 +1,7 @@
 // Display helpers shared by the graph and the side panels. Pure functions
 // only, so they can be unit tested outside the browser.
 
+// RANKS is the rank order used when a game doesn't list its own.
 export const RANKS = ['G', 'F', 'E', 'D', 'C', 'B', 'A', 'S', 'X'];
 
 const RECIPE_NAMES = {
@@ -31,9 +32,21 @@ export function imageSrc(url) {
   return `/img?src=${encodeURIComponent(url)}`;
 }
 
+// familyLabel names a family the way recipes do: "Slime Family". Some
+// games' family names already include the word.
+export function familyLabel(name) {
+  return /\bfamily$/i.test(name) ? name : `${name} Family`;
+}
+
+// familyName describes a family slot, which may be limited to one rank:
+// "Any Slime Family" or "Any F-rank Undead".
+export function familyName(name, rank) {
+  return rank ? `Any ${rank}-rank ${name.replace(/ family$/i, '')}` : `Any ${familyLabel(name)}`;
+}
+
 export function ingredientName(ingredient) {
   if (ingredient.kind === 'family') {
-    return `Any ${ingredient.name}`;
+    return familyName(ingredient.name, ingredient.rank);
   }
   return ingredient.name;
 }
@@ -48,6 +61,7 @@ export function habitatRows(habitat = {}) {
     ['Location', habitat.field],
     ['Season', habitat.season],
     ['Weather', habitat.weather],
+    ['Time of day', habitat.timeOfDay],
   ].filter(([, value]) => Boolean(value));
 }
 
@@ -64,6 +78,24 @@ export function obtainMethods(monster, recipeCount = 0) {
     methods.push(`${monster.eggType} egg`);
   }
   return methods;
+}
+
+// unconfirmed reports whether the data source hasn't confirmed a fact about
+// the monster yet: 'recipes' or 'scouting'.
+export function unconfirmed(monster, fact) {
+  return Boolean(monster?.unconfirmed?.includes(fact));
+}
+
+// monsterNumber is the "No. 12" shown for a monster, or '' when its number
+// in the in-game list isn't known.
+export function monsterNumber(monster) {
+  return monster.listNumber ? `No. ${monster.listNumber}` : '';
+}
+
+// topRank picks the highest rank, in ranks order, that any monster has.
+export function topRank(monsters, ranks = RANKS) {
+  const present = new Set(monsters.map((m) => m.rank));
+  return [...ranks].reverse().find((r) => present.has(r)) ?? '';
 }
 
 const MINUTE = 60 * 1000;

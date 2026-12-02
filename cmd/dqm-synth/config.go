@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/FizzyGalacticus/dqm-synth/internal/game8"
+	"github.com/FizzyGalacticus/dqm-synth/internal/game8/withered"
 )
 
 // envPrefix namespaces the environment variables that mirror each flag,
@@ -24,6 +25,8 @@ type config struct {
 	recipesURL      string
 	familiesURL     string
 	referer         string
+	wwListURL       string
+	wwReferer       string
 	offline         bool
 	logLevel        slog.Level
 	logFormat       string
@@ -44,6 +47,8 @@ func parseConfig(args []string, getenv func(string) string, output io.Writer) (c
 	fs.StringVar(&cfg.recipesURL, "recipes-url", game8.DefaultRecipesURL, "game8 mapping with synthesis recipes")
 	fs.StringVar(&cfg.familiesURL, "families-url", game8.DefaultFamiliesURL, "game8 mapping with monster families (empty to skip)")
 	fs.StringVar(&cfg.referer, "referer", game8.DefaultReferer, "Referer header game8 requires on API requests")
+	fs.StringVar(&cfg.wwListURL, "ww-list-url", withered.DefaultListURL, "game8 mapping with The Withered World's monster list")
+	fs.StringVar(&cfg.wwReferer, "ww-referer", withered.DefaultReferer, "Referer header sent with The Withered World's requests")
 	fs.BoolVar(&cfg.offline, "offline", false, "serve only the data built into the binary")
 	fs.TextVar(&cfg.logLevel, "log-level", slog.LevelInfo, "log level: debug, info, warn or error")
 	fs.StringVar(&cfg.logFormat, "log-format", "text", "log format: text or json")
@@ -92,6 +97,9 @@ func (c config) validate() error {
 	}
 	if c.recipesURL == "" && !c.offline {
 		errs = append(errs, errors.New("-recipes-url is required unless -offline is set"))
+	}
+	if c.wwListURL == "" && !c.offline {
+		errs = append(errs, errors.New("-ww-list-url is required unless -offline is set"))
 	}
 	if c.logFormat != "text" && c.logFormat != "json" {
 		errs = append(errs, fmt.Errorf("-log-format must be text or json, got %q", c.logFormat))

@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
-  RANKS, habitatRows, imageSrc, ingredientName, obtainMethods, recipeName, recipeShort, recipeText,
+  RANKS, familyLabel, familyName, habitatRows, imageSrc, ingredientName, monsterNumber, obtainMethods,
+  recipeName, recipeShort, recipeText, topRank, unconfirmed,
   relativeTime, statusText,
 } from '../ui/js/format.js';
 
@@ -38,12 +39,46 @@ describe('format', () => {
     );
   });
 
+  it('names families the way recipes do', () => {
+    assert.equal(familyLabel('Slime Family'), 'Slime Family');
+    assert.equal(familyLabel('Beast'), 'Beast Family');
+    assert.equal(familyLabel('???'), '??? Family');
+    assert.equal(familyName('Beast'), 'Any Beast Family');
+    assert.equal(familyName('Undead', 'F'), 'Any F-rank Undead');
+    assert.equal(familyName('Slime Family', 'A'), 'Any A-rank Slime');
+    assert.equal(ingredientName({ kind: 'family', name: 'Undead', rank: 'F' }), 'Any F-rank Undead');
+    assert.equal(ingredientName({ kind: 'family', name: 'Beast' }), 'Any Beast Family');
+  });
+
+  it('shows list numbers only when known', () => {
+    assert.equal(monsterNumber({ number: 12, listNumber: 12 }), 'No. 12');
+    assert.equal(monsterNumber({ number: 641404 }), '');
+  });
+
+  it('reports unconfirmed facts', () => {
+    assert.equal(unconfirmed({ unconfirmed: ['recipes'] }, 'recipes'), true);
+    assert.equal(unconfirmed({ unconfirmed: ['recipes'] }, 'scouting'), false);
+    assert.equal(unconfirmed({}, 'recipes'), false);
+    assert.equal(unconfirmed(undefined, 'recipes'), false);
+  });
+
+  it('finds the highest rank present', () => {
+    assert.equal(topRank([{ rank: 'G' }, { rank: 'F' }, { rank: 'G' }]), 'F');
+    assert.equal(topRank([{ rank: 'X' }, { rank: 'S' }]), 'X');
+    assert.equal(topRank([]), '');
+    assert.equal(topRank([{ rank: 'B' }, { rank: 'A' }], ['A', 'B']), 'B', 'follows the given order');
+  });
+
   it('lists only known habitat details', () => {
     assert.deepEqual(habitatRows({ field: 'Plains', weather: 'Clear' }), [
       ['Location', 'Plains'],
       ['Weather', 'Clear'],
     ]);
     assert.deepEqual(habitatRows(), []);
+    assert.deepEqual(habitatRows({ field: 'The Sogswamp', timeOfDay: 'Day, Night' }), [
+      ['Location', 'The Sogswamp'],
+      ['Time of day', 'Day, Night'],
+    ]);
   });
 
   it('describes how to obtain a monster', () => {

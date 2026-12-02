@@ -146,6 +146,40 @@ h3 {
   color: var(--cursor);
 }
 
+.game-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.game-picker-label {
+  color: var(--muted);
+}
+
+.beta-badge {
+  flex: none;
+  padding: 2px 8px;
+  border: 2px solid var(--cursor);
+  border-radius: 6px;
+  color: var(--cursor);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.beta-badge[hidden],
+.beta-notice[hidden] {
+  display: none;
+}
+
+.beta-notice {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 2px dashed var(--cursor);
+  border-radius: 6px;
+  color: var(--cursor);
+}
+
 .search {
   position: relative;
   flex: 1;
@@ -767,6 +801,10 @@ select:hover {
   padding: 0;
   display: grid;
   gap: 4px;
+}
+
+.legend-keys li[hidden] {
+  display: none;
 }
 
 .legend-keys li {

@@ -1,5 +1,6 @@
-// Package bestiary models the Dragon Quest Monsters: The Dark Prince monster
-// list and the synthesis recipes that produce each monster.
+// Package bestiary models a Dragon Quest Monsters game's monster list and the
+// synthesis recipes that produce each monster. It knows nothing about which
+// game the data belongs to.
 //
 // A Bestiary is immutable once built, so it is safe for concurrent use.
 package bestiary
@@ -31,8 +32,21 @@ type IngredientKind string
 const (
 	// IngredientMonster refers to one specific monster.
 	IngredientMonster IngredientKind = "monster"
-	// IngredientFamily refers to any monster of a family.
+	// IngredientFamily refers to any monster of a family, optionally limited
+	// to one rank (e.g. "any F-rank Undead").
 	IngredientFamily IngredientKind = "family"
+)
+
+// Facts that a data source has not confirmed yet, listed in
+// Monster.Unconfirmed.
+const (
+	// UnconfirmedRecipes means the monster may have recipes nobody has
+	// published yet, so an empty Recipes list is not proof it can't be
+	// synthesized.
+	UnconfirmedRecipes = "recipes"
+	// UnconfirmedScouting means it is not yet known where, or whether, the
+	// monster can be scouted.
+	UnconfirmedScouting = "scouting"
 )
 
 // ErrEmpty is returned by New when no monsters are supplied.
@@ -43,12 +57,19 @@ type Habitat struct {
 	Field   string `json:"field,omitempty"`
 	Season  string `json:"season,omitempty"`
 	Weather string `json:"weather,omitempty"`
+	// TimeOfDay lists when the monster appears, such as "Day, Night".
+	TimeOfDay string `json:"timeOfDay,omitempty"`
 }
 
 // Ingredient is one parent in a synthesis recipe.
 type Ingredient struct {
 	Kind IngredientKind `json:"kind"`
-	Name string         `json:"name"`
+	// Name is the monster's name, or the family's name for family
+	// ingredients.
+	Name string `json:"name"`
+	// Rank limits a family ingredient to monsters of one rank; empty means
+	// any rank.
+	Rank string `json:"rank,omitempty"`
 	// Number is the monster's list number; zero for families and for
 	// monsters that could not be resolved.
 	Number int `json:"number,omitempty"`
@@ -62,7 +83,14 @@ type Recipe struct {
 
 // Monster is a single entry in the bestiary.
 type Monster struct {
-	Number    int      `json:"number"`
+	// Number identifies the monster within its game. It is the in-game
+	// list number when the source has one, or another stable id otherwise.
+	Number int `json:"number"`
+	// ListNumber is the monster's number in the in-game list, when known.
+	ListNumber int `json:"listNumber,omitempty"`
+	// Order positions the monster in listings; monsters are ordered by
+	// Order, then Number, so a zero Order everywhere orders by Number.
+	Order     int      `json:"-"`
 	Name      string   `json:"name"`
 	Rank      string   `json:"rank"`
 	Family    string   `json:"family,omitempty"`
@@ -72,6 +100,9 @@ type Monster struct {
 	Scoutable bool     `json:"scoutable"`
 	Habitat   Habitat  `json:"habitat"`
 	Recipes   []Recipe `json:"recipes,omitempty"`
+	// Unconfirmed lists facts the source has not confirmed yet; see
+	// UnconfirmedRecipes and UnconfirmedScouting.
+	Unconfirmed []string `json:"unconfirmed,omitempty"`
 }
 
 // Family is a monster family, such as "Slime Family".
@@ -91,7 +122,7 @@ type Usage struct {
 
 // Bestiary is an indexed, read-only collection of monsters and families.
 type Bestiary struct {
-	monsters []Monster // sorted by Number
+	monsters []Monster // sorted by Order, then Number
 	byNumber map[int]int
 	byName   map[string]int
 	families []Family
@@ -117,7 +148,9 @@ func New(monsters []Monster, families []Family) (*Bestiary, error) {
 		members:  make(map[string][]int),
 		usedIn:   make(map[int][]Usage),
 	}
-	slices.SortFunc(b.monsters, func(a, c Monster) int { return cmp.Compare(a.Number, c.Number) })
+	slices.SortFunc(b.monsters, func(a, c Monster) int {
+		return cmp.Or(cmp.Compare(a.Order, c.Order), cmp.Compare(a.Number, c.Number))
+	})
 
 	for i, m := range b.monsters {
 		if _, dup := b.byNumber[m.Number]; dup {
@@ -173,7 +206,7 @@ func (b *Bestiary) Len() int {
 	return len(b.monsters)
 }
 
-// Monsters returns all monsters ordered by number. The returned slice must
+// Monsters returns all monsters in listing order. The returned slice must
 // not be modified.
 func (b *Bestiary) Monsters() []Monster {
 	return b.monsters
@@ -215,7 +248,7 @@ func (b *Bestiary) IsFamily(name string) bool {
 	return ok
 }
 
-// Members returns the monsters belonging to a family, ordered by number.
+// Members returns the monsters belonging to a family, in listing order.
 func (b *Bestiary) Members(family string) []Monster {
 	numbers := b.members[family]
 	out := make([]Monster, 0, len(numbers))

@@ -1,0 +1,3366 @@
+{
+ "list": {
+  "collectionArraySchema": {
+   "collectionItems": [
+    {
+     "id": "1633888",
+     "name": "Slime",
+     "imageUrl": "https://img.game8.co/91vzh38f8kuir2ife3yze3g2d9n1",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641271",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains, The Sogswamp, The Parchland"
+    },
+    {
+     "id": "1635245",
+     "name": "Skipper",
+     "imageUrl": "https://img.game8.co/i5jq1bu3qiid2smci4d69culfb2u",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641401",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains, The Parchland"
+    },
+    {
+     "id": "1635246",
+     "name": "Burr Baby",
+     "imageUrl": "https://img.game8.co/il8q05l13tfw91fw5ipdfgjdvrjo",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641361",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Parchland"
+    },
+    {
+     "id": "1635247",
+     "name": "Platypunk",
+     "imageUrl": "https://img.game8.co/dsuipfo0q6oz0moejenwphwlq2wx",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641338",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains, The Parchland"
+    },
+    {
+     "id": "1635248",
+     "name": "Funky Ferret",
+     "imageUrl": "https://img.game8.co/s1enxirsx8gx1o7830z9g7zsikhy",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641349",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Sogswamp, The Parchland"
+    },
+    {
+     "id": "1635249",
+     "name": "Stark Raven",
+     "imageUrl": "https://img.game8.co/7e9rjpi59vailkrz5iqb4y0khcce",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641314",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains, The Parchland"
+    },
+    {
+     "id": "1635250",
+     "name": "Pteranodon",
+     "imageUrl": "https://img.game8.co/w5z494uqb61uaf3780xxru5jlboh",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641291",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Parchland"
+    },
+    {
+     "id": "1635251",
+     "name": "Lunatick",
+     "imageUrl": "https://img.game8.co/dnk0yb0bumpfsaj261rohf4d2hts",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641381",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Spelunk"
+    },
+    {
+     "id": "1635252",
+     "name": "Platypup",
+     "imageUrl": "https://img.game8.co/os0smlw9u9xkhbpcbleyfki9a2mb",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641348",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains"
+    },
+    {
+     "id": "1635253",
+     "name": "Hammerhood",
+     "imageUrl": "https://img.game8.co/747mdk80mkr8rwzzwopzvxe5egjy",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641347",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains"
+    },
+    {
+     "id": "1635254",
+     "name": "Bantamweight",
+     "imageUrl": "https://img.game8.co/ssrk0u1mirb5zsv8w3ut8y7t10b8",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641325",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains"
+    },
+    {
+     "id": "1635255",
+     "name": "Teeny Sanguini",
+     "imageUrl": "https://img.game8.co/7mqus3r9ptpv8bylt3kt70cwpj6y",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641390",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains"
+    },
+    {
+     "id": "1635256",
+     "name": "Damselfly",
+     "imageUrl": "https://img.game8.co/qvchkn986owhwxv2hoyigvbme98u",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641300",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Sogswamp"
+    },
+    {
+     "id": "1635257",
+     "name": "Shell Slime",
+     "imageUrl": "https://img.game8.co/889wmekvzyy488tj6zglqqh3mooz",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641280",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Sogswamp"
+    },
+    {
+     "id": "1635258",
+     "name": "Toady",
+     "imageUrl": "https://img.game8.co/eej7gzudh1axuead5mpc6fu629c9",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641324",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Sogswamp, Shrine of Serenity"
+    },
+    {
+     "id": "1635259",
+     "name": "Cumaulus",
+     "imageUrl": "https://img.game8.co/aite59grykb1l68dsqqug71vrrsn",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641370",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Sogswamp"
+    },
+    {
+     "id": "1635260",
+     "name": "Little Devil",
+     "imageUrl": "https://img.game8.co/pic7hf6brt0cnmy1fy19umlb4s0k",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641389",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": "The Sogswamp, Shrine of Serenity"
+    },
+    {
+     "id": "1635261",
+     "name": "Lips ",
+     "imageUrl": "https://img.game8.co/avpmnrs5lw53za3r69s6xkv1tmb3",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641388",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1635262",
+     "name": "Lampling",
+     "imageUrl": "https://img.game8.co/668r6vwy558m4oegysb0qlwv2f2r",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641369",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Shrine of Serenity"
+    },
+    {
+     "id": "1635289",
+     "name": "Bubble Slime",
+     "imageUrl": "https://img.game8.co/hblldf2s23fntk7dldgxhik3fubz",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641279",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Shrine of Serenity"
+    },
+    {
+     "id": "1635290",
+     "name": "Muddy Hand",
+     "imageUrl": "https://img.game8.co/wyph82mx9t47e1ml4mnmxv70cers",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641410",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": "Shrine of Serenity"
+    },
+    {
+     "id": "1635291",
+     "name": "Candy Cat",
+     "imageUrl": "https://img.game8.co/bf2wtzametaz8njudmufxr48ji3s",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641346",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Spelunk"
+    },
+    {
+     "id": "1635292",
+     "name": "Mud Mannequin",
+     "imageUrl": "https://img.game8.co/geao7j75o633vdmmkyu55uqwdpth",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641368",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Sogswamp"
+    },
+    {
+     "id": "1635293",
+     "name": "Wax Murderer",
+     "imageUrl": "https://img.game8.co/ymmhe5wcveciv9y6i6j1po6kykr1",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641409",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1635294",
+     "name": "Sacksquatch",
+     "imageUrl": "https://img.game8.co/xl5vhs84b8esrngtbtygf2u8ebus",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641367",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Parchland"
+    },
+    {
+     "id": "1635295",
+     "name": "Skeleton",
+     "imageUrl": "https://img.game8.co/9aj26k9r69onjhapt1pig52a9mql",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641408",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Spelunk"
+    },
+    {
+     "id": "1635296",
+     "name": "Komodo",
+     "imageUrl": "https://img.game8.co/lji4wi73xm2b70zkgx1nez48g6on",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641299",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains"
+    },
+    {
+     "id": "1635297",
+     "name": "Dracky",
+     "imageUrl": "https://img.game8.co/5bha1kgwadoi8vj62y7o3rs5hqpv",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641387",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Sogswamp, The Parchland"
+    },
+    {
+     "id": "1635298",
+     "name": "Bunicorn",
+     "imageUrl": "https://img.game8.co/lno73yb033kwr43qugccoxlvezza",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641345",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains"
+    },
+    {
+     "id": "1635299",
+     "name": "Fright Bulb",
+     "imageUrl": "https://img.game8.co/1393us91gvkkpjqbjb3nkvmsxupi",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641278",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains"
+    },
+    {
+     "id": "1635300",
+     "name": "Fat Rat",
+     "imageUrl": "https://img.game8.co/uouzsmwz48ph1us0kie2wajk0z88",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641344",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Spelunk"
+    },
+    {
+     "id": "1637347",
+     "name": "Stump Chump",
+     "imageUrl": "https://img.game8.co/x9pwzm3m21i8zffi6qv1ehcsydc1",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641407",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Sogswamp"
+    },
+    {
+     "id": "1637348",
+     "name": "Jargon",
+     "imageUrl": "https://img.game8.co/5lisnsme2tge76a41zlupl2lahvs",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641298",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637349",
+     "name": "Mecha-Mynah",
+     "imageUrl": "https://img.game8.co/7121k7qtxsxlx6zy1mmz108utf5r",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641366",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637350",
+     "name": "String Fella",
+     "imageUrl": "https://img.game8.co/5ld4igtyyx83d8a209bpg4h3z602",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641365",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637351",
+     "name": "Ghost",
+     "imageUrl": "https://img.game8.co/hrjdiuvsgfxc0dct4nu74smhwmml",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641406",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "The Parchland"
+    },
+    {
+     "id": "1637352",
+     "name": "Bullfinch",
+     "imageUrl": "https://img.game8.co/gcvrqt6wj9fpwluzjwj1s2iq2n5l",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641323",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637353",
+     "name": "Robber Rabbit",
+     "imageUrl": "https://img.game8.co/96k3u8pt7niasxk2gnkj37qjts9a",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641343",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637354",
+     "name": "Slime Stack",
+     "imageUrl": "https://img.game8.co/b65w1ogrsipowv931ujoylrtaeu1",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641277",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains, The Sogswamp"
+    },
+    {
+     "id": "1637355",
+     "name": "Putrefido",
+     "imageUrl": "https://img.game8.co/wd0xlc4hkklwwijusejaqrd5sdz6",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641405",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637356",
+     "name": "Fromage Fray",
+     "imageUrl": "https://img.game8.co/yn8ewpeoitwyk5wrlpkoce8xrua3",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641364",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637357",
+     "name": "See Urchin",
+     "imageUrl": "https://img.game8.co/5z7jctwp8l2e845ra0pkzgr2pesh",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641386",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637358",
+     "name": "Molten Slime",
+     "imageUrl": "https://img.game8.co/tevtzd74hgb02esvgbflo4qrq9z8",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641276",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637359",
+     "name": "Succubat",
+     "imageUrl": "https://img.game8.co/zjvn1qigl3z9bp0pquapexkp4cii",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641385",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637360",
+     "name": "Healslime",
+     "imageUrl": "https://img.game8.co/84ht3wuwfpi7izx8w1qqich2ob9n",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641275",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637361",
+     "name": "Cruelcumber",
+     "imageUrl": "https://img.game8.co/5a30znykuw6u4g3xs1bdjic2pjuq",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641322",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637362",
+     "name": "Gloomy Grublin",
+     "imageUrl": "https://img.game8.co/8w0wmyvboiognqs20pvehdc0xqt6",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641342",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains, The Sogswamp"
+    },
+    {
+     "id": "1637363",
+     "name": "Walking Corpse",
+     "imageUrl": "https://img.game8.co/h263u2ugix25t2j7j1iglwg4z0s0",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641404",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637364",
+     "name": "Bodkin Archer",
+     "imageUrl": "https://img.game8.co/qgq3xxhimqu0j3geju1j2kdrvi48",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641384",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637365",
+     "name": "Winky",
+     "imageUrl": "https://img.game8.co/gmjgj6glvyh99x9l0vlqlxftvn6i",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641383",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637366",
+     "name": "Mottle Slime",
+     "imageUrl": "https://img.game8.co/2c48ixys4tc3ji1opwem7rvczxvf",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641274",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637367",
+     "name": "Cannonbrawler",
+     "imageUrl": "https://img.game8.co/c1h67m7s468cv1ci289yc9zcq8jo",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641382",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637368",
+     "name": "Slime Knight",
+     "imageUrl": "https://img.game8.co/g4ulqfz8oebj63unftnfkk3pc8t6",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641273",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637369",
+     "name": "Powie Yowie",
+     "imageUrl": "https://img.game8.co/s0umcsprlvwvcnp2biu0rndn8y5t",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641341",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637370",
+     "name": "Antguzzler",
+     "imageUrl": "https://img.game8.co/v4eltk2oukt3psepdrhzeqz1xkhu",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641340",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637371",
+     "name": "Armoured Wartoise",
+     "imageUrl": "https://img.game8.co/w0d6dca044laa0uqxljyhdc2qw6q",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641297",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637372",
+     "name": "Avian Android",
+     "imageUrl": "https://img.game8.co/ppiqg73ppb4ajc8imw9dgag33ilo",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641363",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637373",
+     "name": "Bad Apple",
+     "imageUrl": "https://img.game8.co/9a4amxh054gkb0n6q8fh4gas0o1v",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641321",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637374",
+     "name": "Bad Egg",
+     "imageUrl": "https://img.game8.co/crwyqoaymkscd5q53v7oymk5dqnd",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641272",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637375",
+     "name": "Bambooligan",
+     "imageUrl": "https://img.game8.co/eafvgc9eu72musucxysqqoqd6xg2",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641362",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637376",
+     "name": "Bludgerigar",
+     "imageUrl": "https://img.game8.co/ealv7fsvx82jshw2f1u1uscegdmi",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641320",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": "Witherwood Plains, The Sogswamp"
+    },
+    {
+     "id": "1637377",
+     "name": "Bongo Drongo",
+     "imageUrl": "https://img.game8.co/gzrxooabt959wgyonz2xsufplnsq",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641350",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637378",
+     "name": "Boppin' Badger",
+     "imageUrl": "https://img.game8.co/9jboocj5tfo7ry8q2mgpchwnt5jq",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641339",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637379",
+     "name": "Buddy Slime",
+     "imageUrl": "https://img.game8.co/so9krfrc409kdciorvs2uz92ktrq",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641260",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637380",
+     "name": "Cactiball",
+     "imageUrl": "https://img.game8.co/so58k8lyc6idligifo4s00ax4t0m",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641319",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637381",
+     "name": "Capsichum",
+     "imageUrl": "https://img.game8.co/jrjs6e0wyblciv4jpoigopkeg4gs",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641318",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637382",
+     "name": "Cauldragon",
+     "imageUrl": "https://img.game8.co/zzvt61ufttk4h3jtc7m3om1ktn5p",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641296",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637383",
+     "name": "Coconut Slime",
+     "imageUrl": "https://img.game8.co/e0dg5lwv5h1s0zrlp30wfo7bqw8y",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641270",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637384",
+     "name": "Crabid",
+     "imageUrl": "https://img.game8.co/h39qzjt3rmr3bjjwti1y575artby",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641317",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637385",
+     "name": "Crested Viper",
+     "imageUrl": "https://img.game8.co/3gx3ahkx8w7bm1j6mvdwl5awtjoo",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641295",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637386",
+     "name": "Croc-a-Bugle-Doo",
+     "imageUrl": "https://img.game8.co/bfcsp4noxu34sa7ok6rscii1hbp8",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641294",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637387",
+     "name": "Cyclown",
+     "imageUrl": "https://img.game8.co/uh9lsvt6bxoddv4s71rmrpswcc8z",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641316",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637388",
+     "name": "Dancing Devil",
+     "imageUrl": "https://img.game8.co/vvmad6x0n276aflyh6y8o4mqpttv",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641371",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637389",
+     "name": "Dessert Demon",
+     "imageUrl": "https://img.game8.co/eztu210lpsb7q1kuq8ykyfvwfp7o",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641380",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637390",
+     "name": "Drag Racer",
+     "imageUrl": "https://img.game8.co/993w3uyuno3w7a86d1d5atayebrf",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641293",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637391",
+     "name": "Dragonthorn",
+     "imageUrl": "https://img.game8.co/tpiz5xs66wg95eyv9fsptmq5u79k",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641292",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637392",
+     "name": "Drake Slime",
+     "imageUrl": "https://img.game8.co/701tx2a87pkwkx07vs2naiu78m28",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641269",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637393",
+     "name": "Dread Squirrel",
+     "imageUrl": "https://img.game8.co/8qz8dbcpbkarlift12k32lsy0ok6",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641326",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637394",
+     "name": "Drohl Drone",
+     "imageUrl": "https://img.game8.co/6564s41dypms60udwqlwnoce5vzh",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641403",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637395",
+     "name": "Eggsoskeleton",
+     "imageUrl": "https://img.game8.co/kxit3g0f2l213xsi5dsno5pk2l9k",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641360",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637396",
+     "name": "Erazor Blade",
+     "imageUrl": "https://img.game8.co/kuqt9d5op0du1vugtbhq8zdlp3wx",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641359",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637397",
+     "name": "Ethereal Serpent",
+     "imageUrl": "https://img.game8.co/wubri3bfr9awtbooip6is1afaa7q",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641281",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637398",
+     "name": "Feral Slime",
+     "imageUrl": "https://img.game8.co/aod76viubryjf7min1f4x0iowi04",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641268",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637399",
+     "name": "Feralball",
+     "imageUrl": "https://img.game8.co/aod76viubryjf7min1f4x0iowi04",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641337",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637400",
+     "name": "Firespirit",
+     "imageUrl": "https://img.game8.co/mrpe74x5bdgxzgciyoieq6v1gbs6",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641402",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637401",
+     "name": "Flython",
+     "imageUrl": "https://img.game8.co/fvlcq50bctgh00p9o8c9i24paejl",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641290",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637402",
+     "name": "Foo Dog",
+     "imageUrl": "https://img.game8.co/nml1ty1ti5pok1el6p1bxkf9obh7",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641358",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637403",
+     "name": "Funghoul",
+     "imageUrl": "https://img.game8.co/w7s3mx59il9gm9zpd480kuw581o8",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641391",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637404",
+     "name": "Gasbagon",
+     "imageUrl": "https://img.game8.co/onkt0fmqnnm36rf0hsoda907tqqe",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641289",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637405",
+     "name": "Gold Golem",
+     "imageUrl": "https://img.game8.co/rui6mmx2dnu4phg2l3j1kqu6ktra",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641357",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637406",
+     "name": "Goonache Goodie",
+     "imageUrl": "https://img.game8.co/eiln5gtscn0ijq7asyjxtzapxnrt",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641267",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637407",
+     "name": "Great Sabrecub",
+     "imageUrl": "https://img.game8.co/vpxxk6jrpg1tc4ld523tyilr29ip",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641336",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637408",
+     "name": "Greater Dracky",
+     "imageUrl": "https://img.game8.co/fj28qow0um0qlo29b0zfc92e1k4u",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641379",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637409",
+     "name": "Gremlin",
+     "imageUrl": "https://img.game8.co/kmnxcis1btlfzidpjn0ayvnrm6sz",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641378",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637410",
+     "name": "Guaardvark",
+     "imageUrl": "https://img.game8.co/s5jvmt1kce2gzmjbwx0t7hwybii8",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641335",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637411",
+     "name": "Hangelabra",
+     "imageUrl": "https://img.game8.co/mw6s33n3jvpoq4vcuvzyf079rb9n",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641377",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637412",
+     "name": "Hunter Mech",
+     "imageUrl": "https://img.game8.co/ytt9tuhoaj88otwt0hh9gj5xyjfn",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641356",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637413",
+     "name": "Icy Dragling",
+     "imageUrl": "https://img.game8.co/y60aunarc0ujtwd7978ft31b6osv",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641288",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637414",
+     "name": "Imp",
+     "imageUrl": "https://img.game8.co/beqbt1d18y879ofwr5i3heczvw5a",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641376",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637415",
+     "name": "Jingle Bug",
+     "imageUrl": "https://img.game8.co/ol2fbaaiwee6nmzbs7zas3bc30e2",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641315",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637416",
+     "name": "Khalamari Kid",
+     "imageUrl": "https://img.game8.co/ffwja4x2zid61aaiqwtvlu8tx0pk",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641301",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637417",
+     "name": "Killer Gila",
+     "imageUrl": "https://img.game8.co/uktzf3px6hzqvthi1uujo4ajwmhj",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641287",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637418",
+     "name": "Killerpillar",
+     "imageUrl": "https://img.game8.co/x1yt491kmkhuf90xbund79dn6rxt",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641313",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637419",
+     "name": "King Kelp",
+     "imageUrl": "https://img.game8.co/uimd6r4ivc50m5bdvo330qjrqgcr",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641400",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637420",
+     "name": "Kingfuschia",
+     "imageUrl": "https://img.game8.co/sdvmp4rw3o6f9ua6j9rfxr5c6fit",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641312",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637421",
+     "name": "Leafy Larrikin",
+     "imageUrl": "https://img.game8.co/w9pg69512ny5yvl0xqe76vb6470r",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641311",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637423",
+     "name": "Lump Wizard",
+     "imageUrl": "https://img.game8.co/3tjilu68fklj2t8n3qpmm30p0pts",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641375",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637424",
+     "name": "Mad Moai",
+     "imageUrl": "https://img.game8.co/iemggklnftv7c2fohopdl1wz7bp5",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641355",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637425",
+     "name": "Mad Mollusk",
+     "imageUrl": "https://img.game8.co/cvzkvjkxam0uiqb39d8owstb3jry",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641310",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637426",
+     "name": "Marislime",
+     "imageUrl": "https://img.game8.co/wlopx1objwr5eap4smt3u349djk9",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641266",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637427",
+     "name": "Merman",
+     "imageUrl": "https://img.game8.co/8yoixdgbk0649ipg1posh9hsqk7f",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641374",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637428",
+     "name": "Midnight Horknight",
+     "imageUrl": "https://img.game8.co/xav947fwohqwzl7qygqzn1h7r1dx",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641309",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637429",
+     "name": "Mischievous Mole",
+     "imageUrl": "https://img.game8.co/b5hxfsa5jobczlzat3s9trpwjg2v",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641334",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637430",
+     "name": "Mitey Oak",
+     "imageUrl": "https://img.game8.co/y7wzz6m7s4kp2nqwpycehwny9uts",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641308",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637431",
+     "name": "Monolog",
+     "imageUrl": "https://img.game8.co/jzgxgrturuoavacp08ar3f4z6slg",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641399",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637432",
+     "name": "Mouldfish",
+     "imageUrl": "https://img.game8.co/av4ylwlmv3dvk6b4mjs2m630zj66",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641398",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637433",
+     "name": "Mudraker",
+     "imageUrl": "https://img.game8.co/3ao0aw4mudmss0bn6wtr6uhpm2av",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641354",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637434",
+     "name": "Mummy Boy",
+     "imageUrl": "https://img.game8.co/fo5nk7dul58q46fu2946tnxg0d26",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641397",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637435",
+     "name": "Nardragon",
+     "imageUrl": "https://img.game8.co/sx9klo9ykrctoe0gt9t52hdrb51c",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641286",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637436",
+     "name": "Odd Cob",
+     "imageUrl": "https://img.game8.co/knh117aqo119l2yvxfc5htl58wkf",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641307",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637437",
+     "name": "Onion Slime",
+     "imageUrl": "https://img.game8.co/9iwbxkr77bxjvrzh4j226ozai3q5",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641265",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637438",
+     "name": "Orc",
+     "imageUrl": "https://img.game8.co/np1du1vfjctxfc2zlayahov1vj26",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641333",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637439",
+     "name": "Ornery Onion",
+     "imageUrl": "https://img.game8.co/aanye4yyj68dyainhessatjozvhe",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641306",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637440",
+     "name": "Piña Marauder",
+     "imageUrl": "https://img.game8.co/hlfk7okjbghqm1ews8iqhz3qldrq",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641373",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637441",
+     "name": "Pocus Poppet",
+     "imageUrl": "https://img.game8.co/cprf418oz9vbt4rp4q7dg84okll4",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641353",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637442",
+     "name": "Prestidigitator",
+     "imageUrl": "https://img.game8.co/gq88i4q3cap7gjzskvwcvtbp9bxe",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641372",
+     "sortNumber": "",
+     "family": "Demon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637443",
+     "name": "Raptile",
+     "imageUrl": "https://img.game8.co/764kmwjlmrhmv7weawmxv9p4dg0j",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641285",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637444",
+     "name": "Restless Armour",
+     "imageUrl": "https://img.game8.co/fph3uuotdfmro8t8ti7fehc5nmig",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641396",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637445",
+     "name": "Ruff Ruffian",
+     "imageUrl": "https://img.game8.co/606xnulyv586rzkqgjlqgbtxf5k4",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641332",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637446",
+     "name": "Scallop Slime",
+     "imageUrl": "https://img.game8.co/upk2v9nebrr0hre309lpzjurjdc5",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641264",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637447",
+     "name": "Scarfish",
+     "imageUrl": "https://img.game8.co/l7q6ll4z4jqjv45olhnd4jqyb1w7",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641395",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637448",
+     "name": "Scorpion",
+     "imageUrl": "https://img.game8.co/ppagg3wgrytxqq6dc8voz46a6kjv",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641305",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637449",
+     "name": "Seasaur",
+     "imageUrl": "https://img.game8.co/6eniywg47rh3mt2daspnmdb22zjt",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641284",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637450",
+     "name": "Shadow",
+     "imageUrl": "https://img.game8.co/gsq1cvfrh2a6xdj3r31w144idx8z",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641394",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637451",
+     "name": "Sham Hatwitch",
+     "imageUrl": "https://img.game8.co/w92t3iw0tx9y6u2dwn7jecfy1gth",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641331",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637452",
+     "name": "Skullrider",
+     "imageUrl": "https://img.game8.co/iximk61h1k0z8b9zgwrv4le6eq39",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641393",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637453",
+     "name": "Sky Fry",
+     "imageUrl": "https://img.game8.co/v7s6iz6p2lt6ypvphyq2ba0gj791",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641352",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637454",
+     "name": "Small Fry",
+     "imageUrl": "https://img.game8.co/4mtbz3ko44i7acwugf8m7cfagf6q",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641283",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637455",
+     "name": "Snail Slime",
+     "imageUrl": "https://img.game8.co/dx4c8nlyv0hzhiesyp8fzu8igjbg",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641263",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637456",
+     "name": "Snowmangler",
+     "imageUrl": "https://img.game8.co/cu6l24fwv9qcvm7r7aiyquud2vsb",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641262",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637457",
+     "name": "Soft Serve Spook",
+     "imageUrl": "https://img.game8.co/qwo0q3gyxly566v7fkvxv3jhm52m",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641392",
+     "sortNumber": "",
+     "family": "Undead",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637458",
+     "name": "Suckling Ocker",
+     "imageUrl": "https://img.game8.co/n7nyb3brkjdsj1vpavyp5zdpt8lo",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641304",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637459",
+     "name": "Swarmtroop",
+     "imageUrl": "https://img.game8.co/pbcqapoalx0uwfxyeeexnln6428y",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641303",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637460",
+     "name": "Tongue Fu Fighter",
+     "imageUrl": "https://img.game8.co/hcmgtjodya34m956usvf9p4kjgtr",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641330",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637461",
+     "name": "Urnexpected",
+     "imageUrl": "https://img.game8.co/vg4h1w36x6jp617uk47c1re382zx",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641351",
+     "sortNumber": "",
+     "family": "Material",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637462",
+     "name": "Vampire Cat",
+     "imageUrl": "https://img.game8.co/k9fx015cn9u9b9q1bybmxxz9ajqg",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641329",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637463",
+     "name": "Vegandragora",
+     "imageUrl": "https://img.game8.co/2iz0zojbunibdsck91s3shnfgg0j",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641282",
+     "sortNumber": "",
+     "family": "Dragon",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637464",
+     "name": "Warhog",
+     "imageUrl": "https://img.game8.co/2mnj15v4tapaw7vm56fw10nx4zme",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641328",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637465",
+     "name": "Weartiger",
+     "imageUrl": "https://img.game8.co/1gmwaujrplapujj1pdgtd0i93jr7",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641327",
+     "sortNumber": "",
+     "family": "Beast",
+     "rank": "F",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637466",
+     "name": "Wing Slime",
+     "imageUrl": "https://img.game8.co/vowox57mi6l2itue2ubsxcvsazox",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641261",
+     "sortNumber": "",
+     "family": "Slime",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    },
+    {
+     "id": "1637467",
+     "name": "Woebergine",
+     "imageUrl": "https://img.game8.co/ar3hu1eycrxqet0br1j7exudiyuo",
+     "url": "https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/641302",
+     "sortNumber": "",
+     "family": "Nature",
+     "rank": "G",
+     "eggType": "",
+     "scoutLocation": ""
+    }
+   ]
+  },
+  "filters": [
+   {
+    "id": "family",
+    "options": [
+     {
+      "value": "Slime",
+      "iconMappingKey": "typeSlime"
+     },
+     {
+      "value": "Dragon",
+      "iconMappingKey": "typeDragon"
+     },
+     {
+      "value": "Nature",
+      "iconMappingKey": "typeNature"
+     },
+     {
+      "value": "Beast",
+      "iconMappingKey": "typeBeast"
+     },
+     {
+      "value": "Material",
+      "iconMappingKey": "typeMaterial"
+     },
+     {
+      "value": "Demon",
+      "iconMappingKey": "typeDemon"
+     },
+     {
+      "value": "Undead",
+      "iconMappingKey": "typeUndead"
+     },
+     {
+      "value": "???",
+      "iconMappingKey": "type???"
+     }
+    ]
+   },
+   {
+    "id": "rank",
+    "options": [
+     {
+      "value": "X",
+      "iconMappingKey": "rankX"
+     },
+     {
+      "value": "S",
+      "iconMappingKey": "rankS"
+     },
+     {
+      "value": "A",
+      "iconMappingKey": "rankA"
+     },
+     {
+      "value": "B",
+      "iconMappingKey": "rankB"
+     },
+     {
+      "value": "C",
+      "iconMappingKey": "rankC"
+     },
+     {
+      "value": "D",
+      "iconMappingKey": "rankD"
+     },
+     {
+      "value": "E",
+      "iconMappingKey": "rankE"
+     },
+     {
+      "value": "F",
+      "iconMappingKey": "rankF"
+     },
+     {
+      "value": "G",
+      "iconMappingKey": "rankG"
+     }
+    ]
+   }
+  ],
+  "iconMapping": {
+   "rankA": "https://img.game8.jp/8878803/4c5a9cd9ebb2ccff7c874e4473ca0f9c.png/show",
+   "rankB": "https://img.game8.jp/8878804/94af3be2854aaf6d51781731604126f9.png/show",
+   "rankC": "https://img.game8.jp/8878802/c62b9a070e9ae9e0ee26fa493ea20c24.png/show",
+   "rankD": "https://img.game8.jp/8878805/cb8e3908846a182ea34f4b0a9ff01c93.png/show",
+   "rankE": "https://img.game8.jp/8878797/6a2b2a56c36a4076435fd1c962a3c81f.png/show",
+   "rankF": "https://img.game8.jp/8878799/0f6af902603bab4756979695280b6f82.png/show",
+   "rankG": "https://img.game8.jp/8878800/8d39bd82289303e1a8931dfccd92571b.png/show",
+   "rankS": "https://img.game8.jp/8878801/fb73fd8cf81b279dfabdde393c0e008c.png/show",
+   "rankX": "https://img.game8.jp/8878798/f12d0bc166d8d43e9540c93d5a132b5a.png/show",
+   "type???": "https://img.game8.co/jfa37vjgkd0l3her2v12hw4kqk6h",
+   "typeBeast": "https://img.game8.jp/8878770/c06a9031d676b896f59efac5451f0249.png/show",
+   "typeDemon": "https://img.game8.jp/8878772/a1fd6edc7baeded0affff6d6c8c72ba1.png/show",
+   "typeDragon": "https://img.game8.jp/8878773/ad3d341a8f34d83105d501743d733340.png/show",
+   "typeMaterial": "https://img.game8.jp/8878768/ea1427c0eec3a6872d5131c05ba580ea.png/show",
+   "typeNature": "https://img.game8.jp/8878769/22027f94384e942235534d2575d0f232.png/show",
+   "typeSlime": "https://img.game8.jp/8878767/5b72d1c2002437c1de0f605856c78a38.png/show",
+   "typeUndead": "https://img.game8.jp/8878771/3b6adf671acb7b7893270daa5a7a88e9.png/show"
+  }
+ },
+ "pages": {
+  "641260": {
+   "recipes": [
+    [
+     "G-rank Slime",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641261": {
+   "recipes": [
+    [
+     "Healslime",
+     "Bludgerigar"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641262": {
+   "recipes": [
+    [
+     "F-rank Slime",
+     "Undead Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641263": {
+   "recipes": [
+    [
+     "F-rank Slime",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641264": {
+   "recipes": [
+    [
+     "G-rank Slime",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641265": {
+   "recipes": [
+    [
+     "F-rank Slime",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641266": {
+   "recipes": [
+    [
+     "Scallop Slime",
+     "Toady"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641267": {
+   "recipes": [
+    [
+     "Shell Slime",
+     "Fromage Fray"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641268": {
+   "recipes": [
+    [
+     "Fright Bulb",
+     "Dragonthorn"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641269": {
+   "recipes": [
+    [
+     "F-rank Slime",
+     "Dragon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641270": {
+   "recipes": [
+    [
+     "Buddy Slime",
+     "Piña Marauder"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641271": {
+   "noSynthesis": true,
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    },
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    },
+    {
+     "location": "The Parchland",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641272": {
+   "recipes": [
+    [
+     "G-rank Slime",
+     "Dragon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641273": {
+   "recipes": [
+    [
+     "F-rank Slime",
+     "Demon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641274": {
+   "recipes": [
+    [
+     "F-rank Slime",
+     "Beast Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641275": {
+   "recipes": [
+    [
+     "G-rank Slime",
+     "Demon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641276": {
+   "recipes": [
+    [
+     "Bubble Slime",
+     "Dragon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641277": {
+   "recipes": [
+    [
+     "G-rank Slime",
+     "Beast Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    },
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641278": {
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641279": {
+   "recipes": [
+    [
+     "G-rank Slime",
+     "Undead Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "Shrine of Serenity",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641280": {
+   "scout": [
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641281": {
+   "recipes": [
+    [
+     "Flython",
+     "Cumaulus"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641282": {
+   "recipes": [
+    [
+     "G-rank Dragon",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641283": {
+   "recipes": [
+    [
+     "G-rank Dragon",
+     "Slime Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641284": {
+   "recipes": [
+    [
+     "F-rank Dragon",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641285": {
+   "recipes": [
+    [
+     "F-rank Dragon",
+     "Slime Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641286": {
+   "recipes": [
+    [
+     "G-rank Dragon",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641287": {
+   "recipes": [
+    [
+     "Komodo",
+     "Bubble Slime"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641288": {
+   "recipes": [
+    [
+     "Small Fry",
+     "Healslime"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641289": {
+   "recipes": [
+    [
+     "Vegandragora",
+     "Slime Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641290": {
+   "recipes": [
+    [
+     "F-rank Dragon",
+     "Demon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641291": {
+   "recipes": [
+    [
+     "G-rank Dragon",
+     "Demon Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "The Parchland",
+     "times": [
+      "Day"
+     ]
+    }
+   ]
+  },
+  "641292": {
+   "recipes": [
+    [
+     "Pteranodon",
+     "Burr Baby"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641293": {
+   "recipes": [
+    [
+     "F-rank Dragon",
+     "Beast Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641294": {
+   "recipes": [
+    [
+     "Vegandragora",
+     "Bongo Drongo"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641295": {
+   "recipes": [
+    [
+     "G-rank Dragon",
+     "Undead Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641296": {
+   "recipes": [
+    [
+     "F-rank Dragon",
+     "Undead Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641297": {
+   "recipes": [
+    [
+     "F-rank Dragon",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641298": {
+   "recipes": [
+    [
+     "Komodo",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641299": {
+   "recipes": [
+    [
+     "G-rank Dragon",
+     "Beast Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641300": {
+   "scout": [
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641301": {
+   "recipes": [
+    [
+     "G-rank Nature",
+     "Slime Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641302": {
+   "recipes": [
+    [
+     "Ornery Onion",
+     "String Fella"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641303": {
+   "recipes": [
+    [
+     "G-rank Nature",
+     "Demon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641304": {
+   "scoutPending": true
+  },
+  "641305": {
+   "recipes": [
+    [
+     "F-rank Nature",
+     "Dragon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641306": {
+   "recipes": [
+    [
+     "G-rank Nature",
+     "Beast Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641307": {
+   "recipes": [
+    [
+     "F-rank Nature",
+     "Demon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641308": {
+   "recipes": [
+    [
+     "F-rank Nature",
+     "Slime Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641309": {
+   "recipes": [
+    [
+     "Gloomy Grublin",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641310": {
+   "recipes": [
+    [
+     "G-rank Nature",
+     "Undead Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641311": {
+   "recipes": [
+    [
+     "Ornery Onion",
+     "Skipper"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641312": {
+   "recipes": [
+    [
+     "Vegandragora",
+     "Bludgerigar"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641313": {
+   "recipes": [
+    [
+     "G-rank Nature",
+     "Dragon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641314": {
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    },
+    {
+     "location": "The Parchland",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641315": {
+   "recipes": [
+    [
+     "Eggsoskeleton",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641316": {
+   "recipes": [
+    [
+     "F-rank Nature",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641317": {
+   "recipes": [
+    [
+     "Swarmtroop",
+     "Scorpion"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641318": {
+   "recipes": [
+    [
+     "Ornery Onion",
+     "Cruel Cucumber"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641319": {
+   "recipes": [
+    [
+     "Burr Baby",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641320": {
+   "recipes": [
+    [
+     "Mecha-Mynah",
+     "Candy Cat"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    },
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641321": {
+   "recipes": [
+    [
+     "F-rank Nature",
+     "Undead Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641322": {
+   "recipes": [
+    [
+     "G-rank Nature",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641323": {
+   "recipes": [
+    [
+     "F-rank Nature",
+     "Beast Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641324": {
+   "scout": [
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    },
+    {
+     "location": "Shrine of Serenity",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641325": {
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641326": {
+   "recipes": [
+    [
+     "F-rank Beast",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641327": {
+   "recipes": [
+    [
+     "Great Sabrecub",
+     "Mummy Boy"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641328": {
+   "recipes": [
+    [
+     "Foo Dog",
+     "Gloomy Grublin"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641329": {
+   "recipes": [
+    [
+     "F-rank Beast",
+     "Dragon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641330": {
+   "recipes": [
+    [
+     "Antguzzler",
+     "Lips"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641331": {
+   "recipes": [
+    [
+     "Candy Cat",
+     "Ghost"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641332": {
+   "recipes": [
+    [
+     "F-rank Beast",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641333": {
+   "recipes": [
+    [
+     "Sham Hatwitch",
+     "Demon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641334": {
+   "recipes": [
+    [
+     "G-rank Beast",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641335": {
+   "recipes": [
+    [
+     "F-rank Beast",
+     "Undead Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641336": {
+   "recipes": [
+    [
+     "G-rank Beast",
+     "Slime Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641337": {
+   "recipes": [
+    [
+     "G-rank Beast",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641338": {
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    },
+    {
+     "location": "The Parchland",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641339": {
+   "recipes": [
+    [
+     "F-rank Beast",
+     "Slime Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641340": {
+   "recipes": [
+    [
+     "Fat Rat",
+     "Toady"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641341": {
+   "recipes": [
+    [
+     "Platypunk",
+     "Demon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641342": {
+   "recipes": [
+    [
+     "G-rank Beast",
+     "Demon Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    },
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641343": {
+   "recipes": [
+    [
+     "F-rank Beast",
+     "Demon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641344": {
+   "recipes": [
+    [
+     "G-rank Beast",
+     "Undead Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "The Spelunk",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641345": {
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641346": {
+   "scout": [
+    {
+     "location": "The Spelunk",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641347": {
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day"
+     ]
+    }
+   ]
+  },
+  "641348": {
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641349": {
+   "recipes": [
+    [
+     "G-rank Beast",
+     "Dragon Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    },
+    {
+     "location": "The Parchland",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641350": {
+   "recipes": [
+    [
+     "F-rank Material",
+     "Undead Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641351": {
+   "recipes": [
+    [
+     "Eggsoskeleton",
+     "Dancing Devil"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641352": {
+   "recipes": [
+    [
+     "Cumaulus",
+     "Ghost"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641353": {
+   "recipes": [
+    [
+     "F-rank Material",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641354": {
+   "recipes": [
+    [
+     "F-rank Material",
+     "Slime Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641355": {
+   "recipes": [
+    [
+     "F-rank Material",
+     "Dragon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641356": {
+   "recipes": [
+    [
+     "Restless Armour",
+     "Avian Android"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641357": {
+   "recipes": [
+    [
+     "Pocus Poppet",
+     "Jargon"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641358": {
+   "recipes": [
+    [
+     "Putrefido",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641359": {
+   "recipes": [
+    [
+     "F-rank Material",
+     "Demon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641360": {
+   "recipes": [
+    [
+     "Mecha-Mynah",
+     "Bad Egg"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641361": {
+   "recipes": [
+    [
+     "G-rank Material",
+     "Slime Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "The Parchland",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641362": {
+   "recipes": [
+    [
+     "String Fella",
+     "Cruelcumber"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641363": {
+   "recipes": [
+    [
+     "F-rank Material",
+     "Beast Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641364": {
+   "recipes": [
+    [
+     "G-rank Material",
+     "Beast Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641365": {
+   "recipes": [
+    [
+     "G-rank Material",
+     "Demon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641366": {
+   "recipes": [
+    [
+     "G-rank Material",
+     "Dragon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641367": {
+   "recipes": [
+    [
+     "G-rank Material",
+     "Undead Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "The Parchland",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641368": {
+   "scout": [
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Day"
+     ]
+    }
+   ]
+  },
+  "641369": {
+   "scout": [
+    {
+     "location": "Shrine of Serenity",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641370": {
+   "recipes": [
+    [
+     "G-rank Material",
+     "Nature Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641371": {
+   "recipes": [
+    [
+     "Imp",
+     "Beast Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641372": {
+   "scoutPending": true
+  },
+  "641373": {
+   "recipes": [
+    [
+     "G-rank Demon",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641374": {
+   "recipes": [
+    [
+     "F-rank Demon",
+     "Dragon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641375": {
+   "recipes": [
+    [
+     "G-rank Demon",
+     "Undead Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641376": {
+   "recipes": [
+    [
+     "Gremlin",
+     "Fromage Fray"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641377": {
+   "recipes": [
+    [
+     "F-rank Demon",
+     "Undead Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641378": {
+   "recipes": [
+    [
+     "G-rank Demon",
+     "Beast Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641379": {
+   "recipes": [
+    [
+     "Dracky",
+     "Gasbagon"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641380": {
+   "recipes": [
+    [
+     "Imp",
+     "Coconut Slime"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641381": {
+   "scout": [
+    {
+     "location": "The Spelunk",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641382": {
+   "recipes": [
+    [
+     "F-rank Demon",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641383": {
+   "recipes": [
+    [
+     "G-rank Demon",
+     "Slime Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641384": {
+   "recipes": [
+    [
+     "G-rank Demon",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641385": {
+   "recipes": [
+    [
+     "F-rank Demon",
+     "Beast Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641386": {
+   "recipes": [
+    [
+     "F-rank Demon",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641387": {
+   "recipes": [
+    [
+     "G-rank Demon",
+     "Dragon Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Night"
+     ]
+    },
+    {
+     "location": "The Parchland",
+     "times": [
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641388": {
+   "scout": [
+    {
+     "location": "Shrine of Serenity",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641389": {
+   "recipes": [
+    [
+     "F-rank Demon",
+     "Slime Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    },
+    {
+     "location": "Shrine of Serenity",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641390": {
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641391": {
+   "recipes": [
+    [
+     "Stump Chump",
+     "Ornery Onion"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641392": {
+   "recipes": [
+    [
+     "Goonache Goodie",
+     "Ghost"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641393": {
+   "recipes": [
+    [
+     "F-rank Undead",
+     "Dragon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641394": {
+   "recipes": [
+    [
+     "F-rank Undead",
+     "Demon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641395": {
+   "recipes": [
+    [
+     "F-rank Undead",
+     "Slime Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641396": {
+   "recipes": [
+    [
+     "Bambooligan",
+     "Undead Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641397": {
+   "recipes": [
+    [
+     "Skeleton",
+     "String Fella"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641398": {
+   "recipes": [
+    [
+     "F-rank Undead",
+     "Nature Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641399": {
+   "recipes": [
+    [
+     "Stump Chump",
+     "Lunatick"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641400": {
+   "recipes": [
+    [
+     "Fromage Fray",
+     "Undead Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641401": {
+   "scout": [
+    {
+     "location": "Witherwood Plains",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    },
+    {
+     "location": "The Parchland",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641402": {
+   "recipes": [
+    [
+     "G-rank Undead",
+     "Dragon Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641403": {
+   "recipes": [
+    [
+     "Funghoul",
+     "Mad Mollusk"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641404": {
+   "recipes": [
+    [
+     "F-rank Undead",
+     "Beast Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641405": {
+   "recipes": [
+    [
+     "G-rank Undead",
+     "Beast Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641406": {
+   "recipes": [
+    [
+     "G-rank Undead",
+     "Slime Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "The Parchland",
+     "times": [
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641407": {
+   "recipes": [
+    [
+     "G-rank Undead",
+     "Nature Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "The Sogswamp",
+     "times": [
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641408": {
+   "recipes": [
+    [
+     "G-rank Undead",
+     "Demon Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "The Spelunk",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  },
+  "641409": {
+   "recipes": [
+    [
+     "G-rank Undead",
+     "Material Family"
+    ]
+   ],
+   "scoutPending": true
+  },
+  "641410": {
+   "recipes": [
+    [
+     "F-rank Undead",
+     "Material Family"
+    ]
+   ],
+   "scout": [
+    {
+     "location": "Shrine of Serenity",
+     "times": [
+      "Day",
+      "Night"
+     ]
+    }
+   ]
+  }
+ }
+}
