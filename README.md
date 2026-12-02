@@ -75,7 +75,7 @@ docker run --rm -p 8080:8080 ghcr.io/fizzygalacticus/dqm-synth:latest
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every push to `main`, on `v*` tags, and on
+`.github/workflows/ci.yml` runs on every push to `master`, on `v*` tags, and on
 pull requests:
 
 1. **Lint and test:** golangci-lint, a syntax check of the UI scripts, all Go
@@ -86,7 +86,7 @@ pull requests:
 
 | Trigger | Image tags |
 | --- | --- |
-| Push to `main` | `latest`, `main`, `sha-<commit>` |
+| Push to `master` | `latest`, `master`, `sha-<commit>` |
 | Tag `v1.2.3` | `1.2.3`, `1.2`, `sha-<commit>` |
 
 The workflow authenticates with the built-in `GITHUB_TOKEN`, so no secrets
