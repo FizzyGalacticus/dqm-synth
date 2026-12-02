@@ -245,14 +245,34 @@ var allPages = map[string]string{
 	"400": "goonache.html",
 }
 
-func TestClientFetch(t *testing.T) {
+func TestClientFetchDataBuilds(t *testing.T) {
 	srv, _ := upstream(t, allPages)
-	b, err := testClient(srv).Fetch(t.Context())
+	d, err := testClient(srv).FetchData(t.Context())
 	require.NoError(t, err)
-	assert.Equal(t, 4, b.Len())
+	b, err := Build(d)
+	require.NoError(t, err)
+	assert.Equal(t, 4, b.Len(), "FetchData+Build is the game8 pull alone")
 	corpse, ok := b.Monster(300)
 	require.True(t, ok)
 	assert.Len(t, corpse.Recipes, 2)
+}
+
+func TestClientFetchMergesBaseline(t *testing.T) {
+	srv, _ := upstream(t, allPages)
+	b, err := testClient(srv).Fetch(t.Context())
+	require.NoError(t, err)
+
+	// Fetch merges the game8 pull onto the full baseline roster, so the
+	// result covers every monster, not just the four the fake game8 lists.
+	assert.Greater(t, b.Len(), 500)
+	// A baseline monster the fake game8 never lists is still present...
+	_, ok := b.MonsterByName("King Slime")
+	assert.True(t, ok)
+	// ...and a monster both sources have keeps the baseline's identity.
+	corpse, ok := b.MonsterByName("Walking Corpse")
+	require.True(t, ok)
+	assert.NotEqual(t, 300, corpse.Number, "baseline id wins over the game8 page id")
+	assert.NotEmpty(t, corpse.Recipes)
 }
 
 func TestClientFailsOnMissingPage(t *testing.T) {
