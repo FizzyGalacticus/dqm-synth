@@ -100,9 +100,6 @@ func gameSources(cfg config) []gameSource {
 				ShortName:   "The Withered World",
 				Ranks:       []string{"G", "F", "E", "D", "C", "B", "A", "S", "X"},
 				RecipeKinds: []string{"family", "special"},
-				// game8 is still publishing this game's monsters, recipes and
-				// scouting spots.
-				Beta: true,
 			},
 			snapshot: withered.Snapshot,
 			source: withered.NewClient(
