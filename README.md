@@ -75,7 +75,7 @@ docker run --rm -p 8080:8080 ghcr.io/fizzygalacticus/dqm-synth:latest
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every push to `master`, on `v*` tags, and on
+`.github/workflows/ci.yml` runs on every push to `main`, on `v*` tags, and on
 pull requests:
 
 1. **Lint and test:** golangci-lint, a syntax check of the UI scripts, all Go
@@ -86,7 +86,7 @@ pull requests:
 
 | Trigger | Image tags |
 | --- | --- |
-| Push to `master` | `latest`, `master`, `sha-<commit>` |
+| Push to `main` | `latest`, `main`, `sha-<commit>` |
 | Tag `v1.2.3` | `1.2.3`, `1.2`, `sha-<commit>` |
 
 The workflow authenticates with the built-in `GITHUB_TOKEN`, so no secrets
@@ -154,46 +154,33 @@ first successful pull, the server uses the copy embedded at build time
 
 ### The Withered World
 
-game8 has no synthesis calculator for this game yet and is still filling in its
-monster pages, so the served data is two layers:
+game8's synthesis data for this game isn't exposed as a structured calculator
+mapping the way The Dark Prince's is (its on-site calculator is a client-side
+tool), so the data is read from two places:
 
-* A **baseline** roster embedded in the binary
-  (`internal/game8/withered/baseline/withered-world.json`): the full 576
-  monsters with their families, ranks, recipes and scouting spots, derived once
-  from the community-maintained
-  [GameWith list](https://gamewith.ai/dragon-quest-monsters-the-withered-world/en/monsters),
-  which already covers the whole game. Monsters are identified by GameWith's id
-  and link back to their GameWith page.
-* A **live game8 pull**, kept as the refresh source so the data tracks game8 as
-  it publishes more. The monster list
-  (`https://game8.co/api/tool_structural_mappings/922.json`) gives each
-  monster's name, rank, family and icon; each monster's page lists its recipes
-  and where to scout it. A refresh fetches every page, four at a time, from
+* `https://game8.co/api/tool_structural_mappings/922.json`, the
+  [monster list](https://game8.co/games/Dragon-Quest-Monsters-The-Withered-World/archives/640523)
+  tool, gives each monster's name, rank, family, icon and page.
+* Each monster's page ("… Synthesis and How to Get") lists its recipes and
+  where to scout it. A refresh fetches every page, four at a time, from
   `game8.co` only.
 
-The two are combined by `Merge` (`internal/game8/withered/merge.go`): the
-baseline is authoritative and **no baseline monster is ever dropped because
-game8 is missing it**; game8 only fills gaps the baseline leaves (e.g. a
-scouting time) and contributes any monster the baseline doesn't have yet.
-Monsters are matched between the sources by name, and recipe parents are
-resolved to the merged roster, so a recipe reads the same whichever source it
-came from. Recipes name parents as a monster ("Slime"), a family
-("Beast Family") or a rank within a family ("F-rank Undead").
+Monsters are identified by their game8 page id (the number at the end of the
+page URL) and listed in game8's order; the pages also carry each monster's
+in-game number, shown as "No. N". Recipes name parents as a monster ("Slime"),
+a family ("Beast Family") or a rank within a family ("F-rank Undead"). Where a
+monster's recipes or scouting spots aren't confirmed yet, the UI says so
+rather than claiming it can't be synthesized.
 
 A refresh fails, keeping the previous data, if any download fails or more than
-10% of the game8 pages have an unexpected layout. The embedded game8 pull
-(`internal/game8/withered/snapshot`) is merged with the baseline for the
-offline/initial data; `go run ./cmd/ww-snapshot` regenerates it. The GameWith
-baseline is a checked-in data file, regenerated out of band when the roster
-changes.
+10% of the pages have an unexpected layout. The embedded copy
+(`internal/game8/withered/snapshot`) is condensed to just the parsed page
+data; `go run ./cmd/ww-snapshot` regenerates it.
 
 ### Images
 
 Monster icons are proxied through `/img` and cached in memory, so the page
-stays same-origin and each image is fetched upstream only once. Icons come
-from game8 (`img.game8.jp`/`img.game8.co`) where game8 has the monster, and
-from GameWith's CDN (`assets.gamewith.ai`) for the Withered World monsters
-game8 hasn't published yet; the allowed hosts are the proxy's defaults.
+stays same-origin and each image is fetched from game8 only once.
 
 ## HTTP API
 
@@ -219,7 +206,7 @@ cmd/dqm-synth        entry point: flags, wiring, graceful shutdown, healthcheck
 cmd/ww-snapshot      refreshes the embedded Withered World data
 internal/bestiary    monsters, recipes, search and synthesis trees (pure domain)
 internal/game8       The Dark Prince's game8 decoder, HTTP client and snapshot
-internal/game8/withered  The Withered World: GameWith baseline, game8 live source and the merge
+internal/game8/withered  The Withered World's game8 list and page parser, client and snapshot
 internal/refresh     periodic refresh with retry and fallback to last good data
 internal/web         JSON API, image proxy and the embedded UI
 internal/web/ui      the UI: vanilla ES modules plus vendored Cytoscape.js

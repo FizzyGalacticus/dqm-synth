@@ -20,10 +20,8 @@ const (
 	imageBrowserMaxAge   = 7 * 24 * time.Hour
 )
 
-// defaultImageHosts are the hosts the games serve monster icons from: game8
-// for The Dark Prince, and GameWith's asset CDN for the Withered World
-// baseline roster.
-var defaultImageHosts = []string{"img.game8.jp", "img.game8.co", "assets.gamewith.ai"}
+// defaultImageHosts are the hosts game8 serves monster icons from.
+var defaultImageHosts = []string{"img.game8.jp", "img.game8.co"}
 
 // ImageOption configures an ImageProxy.
 type ImageOption func(*ImageProxy)

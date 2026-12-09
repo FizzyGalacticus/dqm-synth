@@ -52,6 +52,21 @@ func TestParsePageNoSynthesisAndScout(t *testing.T) {
 	assert.False(t, p.ScoutPending)
 }
 
+func TestParseScoutIgnoresLevelColumn(t *testing.T) {
+	// game8 added a "Lv." column between Location and Time of Day; its
+	// number must not be read as a time of day.
+	section := `<table>
+<tr><th>Location</th><th>Lv.</th><th>Time of Day</th></tr>
+<tr><td>Pineapple Palace, Lushland</td><td>51</td>
+  <td><img alt='Day'/><img alt='Night'/></td></tr>
+</table>`
+	spots, pending := parseScout(section)
+	assert.False(t, pending)
+	assert.Equal(t, []Spot{
+		{Location: "Pineapple Palace, Lushland", Times: []string{"Day", "Night"}},
+	}, spots)
+}
+
 func TestParsePageUnconfirmed(t *testing.T) {
 	p := page(t, "lips.html")
 	assert.Empty(t, p.Recipes, "a note row is not a recipe")
@@ -245,34 +260,14 @@ var allPages = map[string]string{
 	"400": "goonache.html",
 }
 
-func TestClientFetchDataBuilds(t *testing.T) {
-	srv, _ := upstream(t, allPages)
-	d, err := testClient(srv).FetchData(t.Context())
-	require.NoError(t, err)
-	b, err := Build(d)
-	require.NoError(t, err)
-	assert.Equal(t, 4, b.Len(), "FetchData+Build is the game8 pull alone")
-	corpse, ok := b.Monster(300)
-	require.True(t, ok)
-	assert.Len(t, corpse.Recipes, 2)
-}
-
-func TestClientFetchMergesBaseline(t *testing.T) {
+func TestClientFetch(t *testing.T) {
 	srv, _ := upstream(t, allPages)
 	b, err := testClient(srv).Fetch(t.Context())
 	require.NoError(t, err)
-
-	// Fetch merges the game8 pull onto the full baseline roster, so the
-	// result covers every monster, not just the four the fake game8 lists.
-	assert.Greater(t, b.Len(), 500)
-	// A baseline monster the fake game8 never lists is still present...
-	_, ok := b.MonsterByName("King Slime")
-	assert.True(t, ok)
-	// ...and a monster both sources have keeps the baseline's identity.
-	corpse, ok := b.MonsterByName("Walking Corpse")
+	assert.Equal(t, 4, b.Len())
+	corpse, ok := b.Monster(300)
 	require.True(t, ok)
-	assert.NotEqual(t, 300, corpse.Number, "baseline id wins over the game8 page id")
-	assert.NotEmpty(t, corpse.Recipes)
+	assert.Len(t, corpse.Recipes, 2)
 }
 
 func TestClientFailsOnMissingPage(t *testing.T) {

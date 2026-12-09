@@ -296,7 +296,7 @@ async function showMonster(number, nodeId) {
       ? el('ul', { class: 'recipes' }, usedIn.map((u) => recipeBlock(u.kind, u.parents, `${u.child.name}, by ${recipeName(u.kind).toLowerCase()}`)))
       : el('p', { class: 'muted' }, 'No recipe uses this monster as a parent.'),
 
-    m.url ? el('a', { class: 'external', href: m.url, target: '_blank', rel: 'noopener noreferrer' }, `Read the full ${sourceName(m.url)} entry`) : null,
+    m.url ? el('a', { class: 'external', href: m.url, target: '_blank', rel: 'noopener noreferrer' }, 'Read the full game8 entry') : null,
   );
 }
 
@@ -748,13 +748,6 @@ function gameLabel(g) {
   return g.beta ? `${name} (beta)` : name;
 }
 
-// sourceName names the site a monster's entry link points at, so the label
-// credits whichever source the data came from.
-function sourceName(url) {
-  if (url.includes('gamewith')) return 'GameWith';
-  return 'game8';
-}
-
 // showBeta flags a game whose data is still incomplete, so missing
 // monsters and recipes don't come as a surprise.
 function showBeta(game) {
@@ -762,7 +755,7 @@ function showBeta(game) {
   $('beta-badge').hidden = !game.beta;
   $('beta-notice').hidden = !game.beta;
   $('beta-notice').textContent = game.beta
-    ? `${name} support is in beta. Its data is community-sourced and still being confirmed, so a few recipes or scouting spots may be off or incomplete.`
+    ? `${name} support is in beta. game8 is still publishing its monsters, recipes and scouting spots, so some are missing for now.`
     : '';
 }
 

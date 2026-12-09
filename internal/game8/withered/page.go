@@ -95,8 +95,21 @@ func parseRecipes(section string) [][]string {
 // parseScout reads "Location | Time of Day" rows. The times are icons, so
 // they are read from the images' alt text.
 func parseScout(section string) (spots []Spot, pending bool) {
+	// The table is "Location | Time of Day", but game8 sometimes inserts
+	// other columns (a "Lv." column, for one), so the time of day is found
+	// by its header rather than by position.
+	timeCol := -1
 	for _, row := range rows(section) {
-		if len(row) == 0 || row[0].header {
+		if len(row) == 0 {
+			continue
+		}
+		if row[0].header {
+			for i, c := range row {
+				if strings.Contains(strings.ToLower(text(c.html)), "time") {
+					timeCol = i
+					break
+				}
+			}
 			continue
 		}
 		location := text(row[0].html)
@@ -110,8 +123,14 @@ func parseScout(section string) (spots []Spot, pending bool) {
 			continue
 		}
 		spot := Spot{Location: location}
-		for _, c := range row[1:] {
-			spot.Times = append(spot.Times, times(c.html)...)
+		if timeCol > 0 && timeCol < len(row) {
+			spot.Times = times(row[timeCol].html)
+		} else {
+			// Unknown layout: read every column after the location.
+			// times drops the non-time (numeric) columns.
+			for _, c := range row[1:] {
+				spot.Times = append(spot.Times, times(c.html)...)
+			}
 		}
 		spots = append(spots, spot)
 	}
@@ -141,16 +160,30 @@ func rows(section string) [][]cell {
 func times(cellHTML string) []string {
 	var out []string
 	for _, m := range altRE.FindAllStringSubmatch(cellHTML, -1) {
-		if alt := strings.TrimSpace(html.UnescapeString(m[1] + m[2])); alt != "" {
+		if alt := strings.TrimSpace(html.UnescapeString(m[1] + m[2])); alt != "" && !isNumeric(alt) {
 			out = append(out, alt)
 		}
 	}
 	if len(out) == 0 {
-		if t := text(cellHTML); t != "" && t != "-" {
+		if t := text(cellHTML); t != "" && t != "-" && !isNumeric(t) {
 			out = append(out, t)
 		}
 	}
 	return out
+}
+
+// isNumeric reports whether s is all digits, so a "Lv." or other number that
+// slips in isn't mistaken for a time of day.
+func isNumeric(s string) bool {
+	if s == "" {
+		return false
+	}
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return false
+		}
+	}
+	return true
 }
 
 // text strips tags and collapses whitespace.

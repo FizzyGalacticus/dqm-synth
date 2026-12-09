@@ -81,23 +81,13 @@ func NewClient(opts ...ClientOption) *Client {
 	return c
 }
 
-// Fetch downloads the latest game8 data and merges it onto the baseline
-// roster, so the served data always covers every monster even while game8 is
-// still publishing them.
+// Fetch downloads and converts the latest data.
 func (c *Client) Fetch(ctx context.Context) (*bestiary.Bestiary, error) {
 	d, err := c.FetchData(ctx)
 	if err != nil {
 		return nil, err
 	}
-	live, err := Build(d)
-	if err != nil {
-		return nil, err
-	}
-	base, err := BaselineBestiary()
-	if err != nil {
-		return nil, err
-	}
-	return Merge(base, live)
+	return Build(d)
 }
 
 // FetchData downloads the monster list and every monster's page. Any failed
